@@ -229,5 +229,6 @@ $("again").addEventListener("click",()=>show("start"));
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("copy").dataset.text);$("toast").textContent="복사했어요. 댓글이나 DM에 붙여 넣어 주세요."}catch(err){$("toast").textContent="복사가 안 되면 화면을 캡처해 주세요."}});
 }
 </script>
+<script src="/ont-track.js" defer></script>
 </body>
 </html>

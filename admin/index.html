@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>온트 관리자 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root{--cream:#F7F3EA;--paper:#FFFDF8;--ink:#2B2620;--sub:#6E655A;--line:#E6DECF;--yellow:#FFE27A;--yellow-soft:#FFF3C4;--brown:#8A6A45}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;word-break:keep-all}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.04em}.logo span{color:var(--brown);font-size:14px;font-weight:600;margin-left:6px}
+  .range{display:flex;gap:6px;flex-wrap:wrap}
+  .range button,.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .range button.on,.btn.dark{background:var(--ink);color:var(--cream)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpi,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .kpi .lab{font-size:13px;color:var(--sub);font-weight:600}
+  .kpi .num{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .kpi .hint{font-size:12px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel h2{font-size:16px;font-weight:800;margin-bottom:4px}
+  .panel .desc{font-size:13px;color:var(--sub);margin-bottom:14px}
+  .full{grid-column:1/-1}
+  .rows{list-style:none}
+  .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .rows li:last-child{border-bottom:0}
+  .rows .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rows .bar{grid-column:1/-1;height:6px;background:var(--cream);border-radius:99px;overflow:hidden;margin-top:-2px}
+  .rows .bar i{display:block;height:100%;background:var(--brown);border-radius:99px}
+  .rows .val{font-weight:700;font-variant-numeric:tabular-nums}
+  .rows .val small{font-weight:500;color:var(--sub);margin-left:4px}
+  .chart{display:flex;align-items:flex-end;gap:4px;height:160px;padding-top:18px}
+  .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+  .chart .b{width:100%;max-width:34px;background:var(--brown);border-radius:6px 6px 2px 2px;min-height:2px;position:relative}
+  .chart .b span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--ink)}
+  .chart .d{font-size:11px;color:var(--sub);margin-top:6px;white-space:nowrap}
+  .feed li{grid-template-columns:auto auto minmax(0,1fr);font-size:13px}
+  .feed .t{color:var(--sub);font-variant-numeric:tabular-nums}
+  .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--yellow-soft);color:var(--brown)}
+  .empty{color:var(--sub);font-size:14px;padding:10px 0}
+  .gate{max-width:420px;margin:80px auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .gate h1{font-size:22px;margin-bottom:6px}.gate p{color:var(--sub);font-size:14px;margin-bottom:16px}
+  .gate input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+  .msg{font-size:14px;color:#a5402d;margin-top:8px}
+  .foot{margin-top:20px;font-size:12px;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  .foot a{color:var(--brown)}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.kpi .num{font-size:26px}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate" hidden>
+  <h1>관리자 대시보드</h1>
+  <p>비밀 키를 넣으면 이 기기에 저장돼요. 이 기기에서의 방문은 통계에서 빠져요.</p>
+  <input id="keyInput" type="password" placeholder="비밀 키 (ont-로 시작)" autocomplete="off">
+  <button class="btn dark" id="keyBtn">열기</button>
+  <div id="gateMsg" class="msg"></div>
+</div>
+
+<div id="app" class="wrap" hidden>
+  <header>
+    <div class="logo">ONT<span>관리자 대시보드</span></div>
+    <div class="range" id="range">
+      <button data-days="1">오늘</button>
+      <button data-days="7" class="on">7일</button>
+      <button data-days="30">30일</button>
+      <button data-days="90">90일</button>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">방문자</div><div class="num" id="kVisitors">-</div><div class="hint">서로 다른 사람(기기) 수</div></div>
+    <div class="kpi"><div class="lab">방문 횟수</div><div class="num" id="kSessions">-</div><div class="hint">들어온 횟수</div></div>
+    <div class="kpi"><div class="lab">페이지뷰</div><div class="num" id="kViews">-</div><div class="hint">열어본 페이지 수</div></div>
+    <div class="kpi"><div class="lab">평균 머문 시간</div><div class="num" id="kTime">-</div><div class="hint">페이지 하나 기준</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel full"><h2>날짜별 방문자</h2><div class="desc">하루에 몇 명이 들어왔는지</div><div class="chart" id="chart"></div></div>
+    <div class="panel"><h2>메인에서 어디까지 봤나</h2><div class="desc">메인을 연 방문 중 그 영역까지 내려온 비율</div><ul class="rows" id="secs"></ul></div>
+    <div class="panel"><h2>많이 누른 것</h2><div class="desc">카드·버튼·링크 클릭 수 (누른 사람 수)</div><ul class="rows" id="clicks"></ul></div>
+    <div class="panel"><h2>많이 본 페이지</h2><div class="desc">페이지뷰 (본 사람 수)</div><ul class="rows" id="pages"></ul></div>
+    <div class="panel"><h2>어디서 들어왔나</h2><div class="desc">방문 횟수 기준</div><ul class="rows" id="srcs"></ul></div>
+    <div class="panel"><h2>기기</h2><div class="desc">방문 횟수 기준</div><ul class="rows" id="devs"></ul></div>
+    <div class="panel"><h2>페이지별 스크롤</h2><div class="desc">평균 어디까지 내려봤는지 · 평균 머문 시간</div><ul class="rows" id="depth"></ul></div>
+    <div class="panel full"><h2>최근 기록</h2><div class="desc">가장 최근 30개</div><ul class="rows feed" id="feed"></ul></div>
+  </div>
+  <div class="foot"><span id="updated"></span><span><a href="#" id="refresh">새로고침</a> · <a href="#" id="logout">이 기기에서 키 지우기</a></span></div>
+</div>
+
+<script src="/ont-track.js"></script>
+<script>
+(function(){
+  var ENDPOINT = window.ONT_TRACK_ENDPOINT || '';
+  var KEY_NAME = 'ont_admin_key';
+  var days = 7;
+  var $ = function(id){ return document.getElementById(id); };
+  function store(k,v){ try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k,v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  function showGate(msg){ $('app').hidden = true; $('gate').hidden = false; $('gateMsg').textContent = msg || ''; }
+
+  function fetchData(key){
+    if (ENDPOINT.indexOf('script.google.com') < 0) { showGate('아직 구글시트(Apps Script) 주소가 연결되지 않았어요.'); return; }
+    $('updated').textContent = '불러오는 중…';
+    fetch(ENDPOINT + '?key=' + encodeURIComponent(key) + '&days=' + days)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j.ok) { store(KEY_NAME, null); showGate('비밀 키가 맞지 않아요.'); return; }
+        store(KEY_NAME, key); store('ont_admin','1');
+        $('gate').hidden = true; $('app').hidden = false;
+        render(j.rows || []);
+      })
+      .catch(function(){ showGate('데이터를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+  }
+
+  function cut(rows){
+    if (days !== 1) return rows;
+    var d = new Date(); d.setHours(0,0,0,0);
+    return rows.filter(function(r){ return r[0] >= d.getTime(); });
+  }
+  function uniq(arr){ var o={}; arr.forEach(function(x){o[x]=1;}); return Object.keys(o).length; }
+  function fmtSec(s){ s=Math.round(s); return s<60 ? s+'초' : Math.floor(s/60)+'분 '+(s%60)+'초'; }
+  function pageName(p){ return {'/':'메인','/hangul.html':'한글 공책','/guide.html':'밀플랜 가이드','/top10.html':'경제 TOP10 노트','/reading/':'맞춤 독서법'}[p] || p; }
+
+  function list(id, items, unit){
+    var el = $(id);
+    if (!items.length) { el.innerHTML = '<li class="empty">아직 기록이 없어요</li>'; return; }
+    var max = Math.max.apply(null, items.map(function(i){return i.v;})) || 1;
+    el.innerHTML = items.map(function(i){
+      return '<li><span class="name" title="'+esc(i.n)+'">'+esc(i.n)+'</span><span class="val">'+esc(i.show||i.v)+(i.sub?'<small>'+esc(i.sub)+'</small>':'')+'</span>'+
+        '<span class="bar"><i style="width:'+Math.max(3,Math.round(i.v/max*100))+'%"></i></span></li>';
+    }).join('');
+  }
+  function group(rows, keyFn){
+    var m = {};
+    rows.forEach(function(r){ var k = keyFn(r); if(!k) return; (m[k] = m[k] || []).push(r); });
+    return m;
+  }
+
+  function render(all){
+    var rows = cut(all);
+    // r: [time, visitor, session, type, path, label, device, source, extra]
+    var views = rows.filter(function(r){return r[3]==='view';});
+    var leaves = rows.filter(function(r){return r[3]==='leave';});
+    var sessions = uniq(views.map(function(r){return r[2];}));
+    $('kVisitors').textContent = uniq(views.map(function(r){return r[1];}));
+    $('kSessions').textContent = sessions;
+    $('kViews').textContent = views.length;
+    var secs = leaves.map(function(r){return Number(r[8])||0;}).filter(function(s){return s>0 && s<3600;});
+    $('kTime').textContent = secs.length ? fmtSec(secs.reduce(function(a,b){return a+b;},0)/secs.length) : '-';
+
+    // 날짜별
+    var n = days === 1 ? 1 : days, dayMap = {}, keys = [];
+    for (var i = n-1; i >= 0; i--) {
+      var d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i);
+      var k = (d.getMonth()+1)+'/'+d.getDate(); keys.push(k); dayMap[k] = {};
+    }
+    views.forEach(function(r){ var d=new Date(r[0]); var k=(d.getMonth()+1)+'/'+d.getDate(); if(dayMap[k]) dayMap[k][r[1]]=1; });
+    var counts = keys.map(function(k){ return Object.keys(dayMap[k]).length; });
+    var cmax = Math.max.apply(null, counts) || 1, every = Math.ceil(keys.length/15);
+    $('chart').innerHTML = keys.map(function(k,i){
+      var c = counts[i];
+      return '<div class="col"><div class="b" style="height:'+Math.round(c/cmax*100)+'%">'+(c?'<span>'+c+'</span>':'')+'</div><div class="d">'+(i%every===0||i===keys.length-1?k:'&nbsp;')+'</div></div>';
+    }).join('');
+
+    // 메인 섹션 도달률
+    var mainSessions = uniq(views.filter(function(r){return r[4]==='/';}).map(function(r){return r[2];})) || 0;
+    var order = ['첫 화면','소개(ABOUT)','만든 것들','인스타 안내','맨 아래(푸터)'];
+    var secG = group(rows.filter(function(r){return r[3]==='section' && r[4]==='/';}), function(r){return r[5];});
+    var secItems = Object.keys(secG).map(function(k){
+      var s = uniq(secG[k].map(function(r){return r[2];}));
+      var pct = mainSessions ? Math.min(100, Math.round(s/mainSessions*100)) : 0;
+      return {n:k, v:pct, show:pct+'%', sub:s+'회'};
+    }).sort(function(a,b){ var ia=order.indexOf(a.n), ib=order.indexOf(b.n); return (ia<0?99:ia)-(ib<0?99:ib); });
+    list('secs', secItems);
+
+    // 클릭
+    var clG = group(rows.filter(function(r){return r[3]==='click';}), function(r){return r[5];});
+    list('clicks', Object.keys(clG).map(function(k){ return {n:k, v:clG[k].length, sub:uniq(clG[k].map(function(r){return r[1];}))+'명'}; })
+      .sort(function(a,b){return b.v-a.v;}).slice(0,12));
+
+    // 페이지
+    var pgG = group(views, function(r){return r[4];});
+    list('pages', Object.keys(pgG).map(function(k){ return {n:pageName(k), v:pgG[k].length, sub:uniq(pgG[k].map(function(r){return r[1];}))+'명'}; })
+      .sort(function(a,b){return b.v-a.v;}));
+
+    // 유입·기기 (세션 첫 view 기준)
+    var firstBySession = {};
+    views.slice().sort(function(a,b){return a[0]-b[0];}).forEach(function(r){ if(!firstBySession[r[2]]) firstBySession[r[2]] = r; });
+    var firsts = Object.keys(firstBySession).map(function(k){return firstBySession[k];});
+    function share(idx, id){
+      var g = group(firsts, function(r){return r[idx]||'알 수 없음';});
+      list(id, Object.keys(g).map(function(k){ var c=g[k].length; return {n:k, v:c, sub:Math.round(c/(firsts.length||1)*100)+'%'}; }).sort(function(a,b){return b.v-a.v;}));
+    }
+    share(7,'srcs'); share(6,'devs');
+
+    // 페이지별 스크롤
+    var lvG = group(leaves, function(r){return r[4];});
+    list('depth', Object.keys(lvG).map(function(k){
+      var ds = lvG[k].map(function(r){return parseInt(r[5],10)||0;});
+      var ts = lvG[k].map(function(r){return Number(r[8])||0;}).filter(function(s){return s>0&&s<3600;});
+      var avg = Math.round(ds.reduce(function(a,b){return a+b;},0)/ds.length);
+      return {n:pageName(k), v:avg, show:avg+'%', sub:ts.length?fmtSec(ts.reduce(function(a,b){return a+b;},0)/ts.length):''};
+    }).sort(function(a,b){return b.v-a.v;}));
+
+    // 최근 기록
+    var label = {view:'방문',section:'섹션',click:'클릭',leave:'나감'};
+    var recent = rows.slice().sort(function(a,b){return b[0]-a[0];}).slice(0,30);
+    $('feed').innerHTML = recent.length ? recent.map(function(r){
+      var d=new Date(r[0]), t=(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      var what = r[3]==='view' ? pageName(r[4])+' · '+r[7]+' · '+r[6]
+        : r[3]==='leave' ? pageName(r[4])+' · '+r[5]+' 스크롤 · '+fmtSec(Number(r[8])||0)
+        : pageName(r[4])+' · '+r[5];
+      return '<li><span class="t">'+t+'</span><span class="pill">'+(label[r[3]]||r[3])+'</span><span class="name">'+esc(what)+'</span></li>';
+    }).join('') : '<li class="empty">아직 기록이 없어요</li>';
+
+    $('updated').textContent = '마지막 업데이트 ' + new Date().toLocaleString('ko-KR');
+  }
+
+  $('keyBtn').onclick = function(){ var k=$('keyInput').value.trim(); if(k) fetchData(k); };
+  $('keyInput').addEventListener('keydown', function(e){ if(e.key==='Enter') $('keyBtn').click(); });
+  $('range').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    days = Number(b.getAttribute('data-days'));
+    [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('on', x===b); });
+    var k = load(KEY_NAME); if (k) fetchData(k);
+  });
+  $('refresh').onclick = function(e){ e.preventDefault(); var k=load(KEY_NAME); if(k) fetchData(k); };
+  $('logout').onclick = function(e){ e.preventDefault(); store(KEY_NAME,null); store('ont_admin',null); showGate(''); };
+
+  var saved = load(KEY_NAME);
+  if (saved) fetchData(saved); else showGate('');
+})();
+</script>
+</body>
+</html>
