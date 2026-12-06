@@ -6,6 +6,22 @@
   var host = location.hostname;
   if (host === 'localhost' || host === '127.0.0.1' || location.protocol === 'file:') return;
   var ls = null; try { ls = window.localStorage; } catch (e) {}
+  // 비밀 링크(?me=suha-ont)로 한 번 열면 이 기기는 집계에서 빠져요
+  try {
+    var mq = new URLSearchParams(location.search);
+    if (mq.get('me') === 'suha-ont' && ls) {
+      ls.setItem('ont_admin', '1');
+      mq.delete('me');
+      history.replaceState(null, '', location.pathname + (mq.toString() ? '?' + mq : '') + location.hash);
+      var tip = function () {
+        var t = document.createElement('div');
+        t.textContent = '이 기기는 이제 방문 집계에서 빠져요';
+        t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#2B2620;color:#FFFDF8;font:600 14px/1.4 Pretendard,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18)';
+        document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500);
+      };
+      if (document.body) tip(); else document.addEventListener('DOMContentLoaded', tip);
+    }
+  } catch (e) {}
   try { if (ls && ls.getItem('ont_admin') === '1') return; } catch (e) {} // 관리자 본인 방문 제외
   if (/^\/admin/.test(location.pathname)) return;
 
