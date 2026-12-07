@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="금리 결정 주간 노트">
+<meta property="og:description" content="온트 · AI 시대 돈의 흐름을 읽기">
+<title>금리 결정 주간 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday — a study notebook
+   IDEA a spiral notebook page with ruled lines, red margin, highlighter, sticky notes and tape
+   PICTURE the notebook page itself; country-by-country news as a ruled list, this week's calendar as dated lines
+   COLOUR paper cream-white, blue ruled lines, red margin, yellow highlighter, pencil ink
+   TYPE Nanum Pen Script for headings, Gaegu for body
+   LAYOUT one page column up to 820px on a desk background; stacks naturally on phone */
+:root{color-scheme:light dark;--desk:light-dark(#d9cbb3,#1b1a17);--paper:light-dark(#fffdf6,#26251f);--rule:light-dark(#c9dbef,#3a4150);--margin:light-dark(#ef9a9a,#a35252);--ink:light-dark(#2a2f45,#e9e6dc);--soft:light-dark(#5a6078,#b5b1a4);--hl:light-dark(#fff27a,#7a6b14);--pink:light-dark(#ffd1dc,#6b3242);--mint:light-dark(#c9f2dc,#24533b);--blue:light-dark(#2f5bd3,#8fb0ff);--red:light-dark(#d23a3a,#ff8a8a);--note:light-dark(#fff3a8,#5b5320);--tape:light-dark(rgba(200,220,240,.7),rgba(120,140,170,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--desk);color:var(--ink);font:18px/36px "Gowun Dodum","Apple SD Gothic Neo",sans-serif;overflow-x:clip;margin:0;word-break:keep-all}
+.desk{padding-block:clamp(16px,4vw,48px);padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
+.page{max-width:820px;margin:0 auto;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 63px,var(--margin) 63px,var(--margin) 65px,transparent 65px),repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);background-position:0 4px;border-radius:4px 10px 10px 4px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.18);padding:40px 36px 48px 92px;position:relative}
+.page::before{content:"";position:absolute;left:18px;top:24px;bottom:24px;width:22px;background:radial-gradient(circle at 11px 11px,var(--desk) 7px,transparent 8px) 0 0/22px 64px repeat-y}
+h1{font:400 60px/72px "Nanum Pen Script",cursive;margin:0;color:var(--ink)}
+h2{font:400 44px/72px "Nanum Pen Script",cursive;margin:48px 0 4px;color:var(--blue);border-bottom:2px solid var(--blue)}
+h2 .no{display:inline-block;width:42px;height:42px;line-height:42px;text-align:center;border:2px solid currentColor;border-radius:50%;font-size:30px;margin-right:10px;transform:rotate(-6deg);vertical-align:4px}
+p{margin:0 0 20px}
+.date{color:var(--soft);margin:0 0 12px;font-size:16px}
+.lead{font-size:20px;font-weight:700;margin:12px 0 20px}
+.hl{background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 88%,transparent 88%);padding:0 2px}
+.pk{background:linear-gradient(transparent 45%,var(--pink) 45%,var(--pink) 88%,transparent 88%);padding:0 2px}
+.red{color:var(--red);font-weight:700}
+.up{color:var(--red)}.dn{color:var(--blue)}
+ul,ol{margin:0 0 20px;padding-left:26px}
+li{margin:0 0 6px;line-height:30px}
+b{font-weight:700}
+.q{font:400 32px/40px "Nanum Pen Script",cursive;color:var(--red);margin:12px 0 4px}
+.q::before{content:"Q. "}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin:8px 0 24px}
+.card{background:var(--paper);border:2px solid var(--rule);border-radius:10px;padding:10px 14px;line-height:28px}
+.card .k{font-size:15px;color:var(--soft)}
+.card .vv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:22px;font-weight:700}
+.card .ch{font-size:17px;white-space:nowrap}
+.card .why{font-size:15px;color:var(--soft);line-height:24px}
+.sticky{background:var(--note);padding:16px 20px;margin:16px 0 24px;transform:rotate(-.5deg);box-shadow:0 4px 10px rgba(0,0,0,.12);position:relative;line-height:30px}
+.sticky::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:var(--tape);transform:rotate(3deg)}
+.sticky.mint{background:var(--mint);transform:rotate(.4deg)}
+.sticky.pink{background:var(--pink);transform:rotate(-.3deg)}
+.formula{font:400 36px/72px "Nanum Pen Script",cursive;text-align:center;margin:0 0 12px}
+.formula span{border-bottom:3px solid var(--red);padding:0 6px}
+.bars{margin:0 0 16px}
+.bar{display:grid;grid-template-columns:28px minmax(0,8em) minmax(0,1fr) 3.4em;align-items:center;gap:10px;height:36px}
+.bar .r{font-weight:700;color:var(--soft);text-align:right}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{height:18px;position:relative}
+.bar .fill{height:100%;background:var(--hl);border:2px solid var(--ink);border-radius:3px 9px 4px 8px/8px 3px 9px 4px}
+.bar.us .fill{background:var(--hl)}.bar.tw .fill{background:var(--mint)}.bar.sa .fill{background:var(--pink)}.bar.kr .fill{background:repeating-linear-gradient(45deg,var(--paper) 0 4px,var(--ink) 4px 5px)}
+.bar .v{white-space:nowrap;font-weight:700;text-align:right}
+.gap{height:36px;color:var(--soft);text-align:center;letter-spacing:6px}
+.legend{color:var(--soft);font-size:15px;margin:0 0 20px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin:0 0 24px}
+.opt .sticky{margin:8px 0 0}
+blockquote{margin:0 0 24px;padding:8px 16px;border-left:4px solid var(--margin);background:color-mix(in srgb,var(--paper) 85%,var(--rule));line-height:30px;border-radius:0 8px 8px 0}
+.todo{list-style:none;padding-left:4px}
+.todo li::before{content:"☐ ";color:var(--red);font-weight:700}
+.src{font-size:17px;line-height:28px;color:var(--soft)}
+.src a{color:var(--blue)}
+.foot{font:400 30px/32px "Nanum Pen Script",cursive;text-align:right;color:var(--soft);margin:0}
+@media(max-width:600px){body{font-size:17px}.page{padding:28px 16px 40px 44px;background-image:linear-gradient(90deg,transparent 33px,var(--margin) 33px,var(--margin) 35px,transparent 35px),repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px)}.page::before{left:6px;width:18px;background-size:18px 64px}h1{font-size:46px;line-height:56px}h2{font-size:36px;line-height:56px}.q{font-size:28px}.bar{grid-template-columns:22px minmax(0,6.2em) minmax(0,1fr) 2.8em;gap:6px;font-size:15px}.ind{grid-template-columns:1fr 1fr;gap:8px}.card{padding:8px 10px}.card .vv{font-size:18px;flex-wrap:wrap}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 20px;font-size:17px;line-height:28px}
+.chain span{border:2px solid var(--ink);border-radius:4px 10px 6px 9px/9px 4px 10px 6px;padding:2px 10px;background:var(--paper)}
+.chain i{font-style:normal;color:var(--red);font-weight:700}
+.next{font-size:17px;color:var(--soft);margin:24px 0 8px}
+.next a{color:var(--blue)}
+</style>
+
+<body>
+
+<div class="desk"><div class="page">
+<h1>금리 결정 주간 노트 ✎</h1>
+<p class="date">2026년 12월 7일 · 온트 AI 시대 돈의 흐름을 읽기 · 그날 브리핑 + 나라별 이슈</p>
+
+<h2><span class="no">1</span>한눈에 보기</h2>
+<p class="lead">이번 주는 <span class="pk">금리 결정 주간</span>. 미국도 유럽도 금리를 올리려는 분위기.</p>
+<ol>
+<li><b>미국 금리 발표</b> 12/10(목) 새벽 4시(한국 시간). 0.25%p 인상 유력. 같은 날 밤 미국 11월 물가도 나온다.</li>
+<li><b>환율</b> 이번 주 1,320~1,350원 예상(서울파이낸스). 직구·여행 환전은 발표 전후 흔들림 염두.</li>
+<li><b>수능 성적표</b> 12/11(금). 재학생은 오전 9시부터 학교에서 받는다.</li>
+</ol>
+
+<h2><span class="no">2</span>나라별 경제 뉴스</h2>
+<p class="q">나라마다 돈 문제는 어떻게 돌아가?</p>
+<ul>
+<li><b>미국</b> 12/8~9 연준 회의 → 결과는 12/10 새벽 4시. 10월 물가는 전월보다 0.4% 올라 예상보다 높았다.<br>→ <b>우리 집은?</b> "앞으로도 올린다"는 신호면 달러 ↑ → 직구·여행비 ↑</li>
+<li><b>유럽</b> 유로존 11월 물가 <span class="hl">3.7%</span>(10월 4.0%). 목표 2%보다 높아 12/17 금리 인상 전망이 많다. 서비스업 일자리는 약 6년 만에 가장 빠르게 감소.<br>→ <b>우리 집은?</b> 유럽 여행·유럽 브랜드 직구라면 유로 환율도 같이 보기</li>
+<li><b>전쟁 중인 나라</b> 이란 혁명수비대가 호르무즈 해협(중동 원유가 지나는 좁은 바닷길) 근처 유조선 기뢰 피해를 주장. 11월 해협 원유 통과량은 전쟁 전의 약 80%.<br>→ <b>우리 집은?</b> 원유 대부분이 중동에서 온다 → 해협이 불안하면 휘발유·난방비·유류할증료 ↑</li>
+<li><b>중국</b> 올해 1~3분기 홍콩 채권 중 위안화 채권(딤섬본드)이 <span class="hl">38%</span>로 처음 달러 채권을 앞섰다. 위안화는 11월까지 달러 대비 약 5% 상승.<br>→ <b>우리 집은?</b> 위안화 강세 → 중국산 물건(알리·테무 직구 포함) 가격이 조금씩 오를 수 있다</li>
+<li><b>일본</b> 지난주 엔화가 달러당 160엔을 넘었다(엔화 약세). 164엔 근처에서 일본 정부가 개입할 수 있다는 분석.<br>→ <b>우리 집은?</b> 일본 여행은 상대적으로 저렴한 편. 다만 개입하면 엔화가 갑자기 오를 수 있다</li>
+</ul>
+
+<h2><span class="no">3</span>나라별 주요 이슈</h2>
+<p class="q">경제 말고, 나라마다 무슨 일이 있어?</p>
+<div class="ind">
+<div class="card"><div class="k">미국</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">마이크 왈츠 유엔 대사가 새 백악관 대변인으로(1/1부터). 젠슨 황은 12/3 상원 청문회에서 AI 칩 수출통제 증언, 중국은 "경제를 안보와 엮지 말라" 반발.</div></div>
+<div class="card"><div class="k">유럽</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">영국 MI6 수장 "러시아가 가짜뉴스 예산을 크게 늘렸고 AI로 더 정교해졌다". 폴란드 총리(12/7~9)·독일 외교장관(12/7) 잇따라 중국 방문.</div></div>
+<div class="card"><div class="k">우크라이나·러시아</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">유럽이 평화협상 틀(영토·휴전 감시·안전 보장 작업반)을 준비 중. 젤렌스키 "G20(12/14~15)에 초청받으면 푸틴과 만날 수 있다".</div></div>
+<div class="card"><div class="k">중동</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">이스라엘 아이젠코트 전 참모총장이 네타냐후 총리를 밀어내려 새 정부 구성 추진, 아직 과반(61석)에 못 미침.</div></div>
+<div class="card"><div class="k">중국</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">12/7 공산당 중앙정치국 회의, 내년 중점은 "내수 확대·고용 안정". 6~7일 중국 군용기 2대가 대만해협 중간선을 넘었다.</div></div>
+<div class="card"><div class="k">일본</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">센카쿠열도 주변에 중국 해경선이 5일 영해 진입, 7일에도 4척 항행. 한일 정상회담은 내년 1월 일본 후쿠이에서 추진 중.</div></div>
+</div>
+<div class="sticky mint">AI가 외교·안보에도 들어왔다!<br>칩 수출통제(미·중), AI로 만든 가짜뉴스(러·유럽) → <b>AI = 요즘 나라들이 다투는 무기</b></div>
+
+<h2><span class="no">4</span>국내 경제</h2>
+<p class="q">이번 주 한국은 뭘 보면 돼?</p>
+<ul>
+<li><b>코스피</b> 12/4 5,241.55(-5.01%)로 마감. 이번 주 예상 범위 5,000~5,900(NH투자증권). 12/10은 미국 금리 발표 + <span class="hl">'네 마녀의 날'</span>(주가지수·주식의 선물·옵션 만기가 겹쳐 출렁일 수 있는 날).</li>
+<li><b>환율</b> 이번 주 1,320~1,350원 예상. 미국 10년 국채금리 5.06%, 달러인덱스(주요 통화 대비 달러 힘) 105 넘음.</li>
+</ul>
+<p><b>이번 주 발표 일정</b></p>
+<ul>
+<li><b>12/8(화)</b> 10월 경상수지(9월은 사상 첫 600억 달러 넘는 흑자) → 달러가 많이 들어오면 환율 안정</li>
+<li><b>12/9(수)</b> 3분기 성장률 잠정치(속보치 전분기 대비 1%)</li>
+<li><b>12/10(목)</b> 11월 가계대출 동향 + 주택공급 브리핑 → 대출 규제·새 아파트 공급 계획</li>
+<li><b>12/11(금)</b> 12월 1~10일 수출</li>
+</ul>
+<p>집값(전국, 11/30 기준 주간): 서울 <span class="dn">-0.01%</span> 하락 전환 · 전국 <span class="up">+0.03%</span> · 전셋값 <span class="up">+0.07%</span></p>
+<div class="sticky pink">연금저축·퇴직연금이 주식형이면 이번 주 평가금액이 크게 오르내릴 수 있어요.<br>하루 숫자보다 긴 흐름으로 보기!</div>
+
+<h2><span class="no">5</span>교육: 수능 성적표</h2>
+<p class="q">수능 성적표는 언제, 어떻게 받아?</p>
+<ul>
+<li><b>12/11(금)</b> 2027학년도 수능 성적통지일(평가원 공고)</li>
+<li><b>재학생</b> 학교에서 오전 9시부터 · 온라인은 오후 2시부터</li>
+<li><b>졸업생·검정고시</b> 오전 9시부터 평가원 성적증명서 발급 누리집에서 본인인증 후 발급</li>
+<li><b>온라인 발급 마감</b> 2027년 1월 7일(목) 오후 6시</li>
+</ul>
+<p>성적표가 나오면 정시(수능 점수로 대학 가는 전형) 설명회·컨설팅 문의가 몰린다. <span class="hl">교육청·학교 무료 설명회를 먼저 챙기면</span> 비용을 아낄 수 있다.</p>
+
+<h2><span class="no">6</span>오늘의 용어: 점도표</h2>
+<p class="q">점도표가 뭐야?</p>
+<p>미국 연준 위원들이 "앞으로 금리가 얼마가 될 것 같다"고 <span class="hl">각자 점을 찍어 모은 표</span>.</p>
+<p>점들이 위쪽에 몰려 있으면 → "금리를 더 올릴 거야"라는 뜻.<br>→ 이번 주엔 금리 인상 자체보다 점도표가 더 중요하다는 분석이 많다.</p>
+<div class="sticky">비유: 반 친구들에게 "다음 시험 몇 점 나올 것 같아?" 물어본 설문 결과 ✦</div>
+
+<p class="next"><a href="notes.html">☰ 경제 노트 목차</a> · ← 지난 노트: <a href="rate.html">금리와 물가 노트</a></p>
+<p class="src">출처: <a href="https://supple.kr/news/cmxcdx9fxku24dgw0lk115kwv">서플(주간경제일정)</a> · <a href="https://www.g-enews.com/article/Global-Biz/2026/12/2026120320531252099a1f309431_1">글로벌이코노믹(유로존, 12/4)</a> · <a href="https://www.g-enews.com/article/Global-Biz/2026/12/2026120319520286509a1f309431_1">글로벌이코노믹(호르무즈, 12/4)</a> · <a href="https://www.hankyung.com/article/202612062618i">한국경제(위안화 채권, 12/7)</a> · <a href="https://www.g-enews.com/article/Global-Biz/2026/12/2026120400075233e7e8286d56_1">글로벌이코노믹(엔화, 12/4)</a> · <a href="https://www.new1cm.com/2026/12/2026-12-06.html">BBC·Al Jazeera 요약(12/6)</a> · <a href="https://kor.theasian.asia/archives/424275">아시아엔(12/5)</a> · <a href="https://kor.theasian.asia/archives/424360">아시아엔(12/7)</a> · <a href="https://www.g-enews.com/article/World/2026/12/202612061205445803fda4f5ab74_1">글로벌이코노믹(MI6, 12/7)</a> · <a href="https://kyivindependent.com/">Kyiv Independent(12/6~7)</a> · <a href="https://www.ebn.co.kr/news/articleView.html?idxno=1734029">EBN(주간증시, 12/6)</a> · <a href="https://www.seoulfn.com/news/articleView.html?idxno=645031">서울파이낸스(주간환율, 12/6)</a> · <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261203010001378">아시아투데이(주간 집값, 12/3)</a> · <a href="https://www.yugacrew.com/crewletter/suneung-report-card-date-2027">수능 성적 발표일(평가원 공고 인용)</a> · 투자 권유 아님</p>
+<p class="foot">— 꾸준히, 흐름 읽기 ✦</p>
+</div></div>
+
+<script src="/ont-track.js" defer></script>
+</body>
+</html>
