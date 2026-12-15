@@ -1,11 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="유가 내리자 항공주 52주 최고… 겨울방학 비행기표도 싸질까?">
 <meta property="og:description" content="온트 · AI 시대 돈의 흐름을 읽기">
-<title>유가 내리자 항공주 52주 최고… 겨울방학 비행기표도 싸질까? · 12/15 경제 노트</title>
+<title>유가 내리자 항공주 52주 최고… 겨울방학 비행기표도 싸질까? · 12/15 AI 시대 경제흐름</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -75,76 +75,225 @@ blockquote{margin:0 0 24px;padding:8px 16px;border-left:4px solid var(--margin);
 .next a{color:var(--blue)}
 </style>
 <style>
-.mini{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:17px;line-height:30px}
-.mini th,.mini td{border-bottom:1px solid var(--rule);padding:2px 6px;text-align:left}
-.mini th{color:var(--soft);font-weight:400;font-size:15px}
+.mini{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:16px;line-height:28px}
+.mini th,.mini td{border-bottom:1px solid var(--rule);padding:1px 6px;text-align:left}
+.mini th{color:var(--soft);font-weight:400;font-size:14px}
 .mini td.n{text-align:right;white-space:nowrap;font-weight:700}
-.cal li b{display:inline-block;min-width:6.5em}
-@media(max-width:600px){.mini{font-size:14px;line-height:26px}.mini th,.mini td{padding:2px 3px}}
+.pv{font-size:15px;line-height:24px;background:var(--pink);padding:8px 12px;border-radius:8px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chips button{font:inherit;font-size:15px;line-height:20px;min-height:36px;padding:6px 14px;border:2px solid var(--ink);border-radius:18px 14px 18px 12px/12px 18px 14px 18px;background:var(--paper);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--hl)}
+.cn .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 14px;scrollbar-width:none;outline:none}
+.cn .rail::-webkit-scrollbar{display:none}
+.cn .rail:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.s{flex:0 0 min(88%,470px);scroll-snap-align:center;aspect-ratio:4/5;border:2px solid var(--ink);border-radius:8px 16px 10px 14px/14px 8px 16px 10px;padding:20px 22px 16px;display:flex;flex-direction:column;background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--rule) 55%,transparent) 29px 30px);line-height:30px;font-size:16px;position:relative;box-shadow:3px 4px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.s.c-note{background-color:var(--note)}.s.c-mint{background-color:var(--mint)}.s.c-pink{background-color:var(--pink)}
+.s .lab{font-size:14px;color:var(--soft);line-height:22px;margin:0 0 6px;padding-right:3.5em}
+.s .lab .no{display:inline-block;width:24px;height:24px;line-height:20px;text-align:center;border:2px solid var(--blue);color:var(--blue);border-radius:50%;font-size:13px;margin-right:6px;transform:rotate(-6deg)}
+.s .pg{position:absolute;top:18px;right:18px;font-size:13px;color:var(--soft);line-height:20px}
+.s h3{font:400 38px/42px "Nanum Pen Script",cursive;margin:0 0 12px;color:var(--ink)}
+.s p{margin:0 0 10px}
+.s ul,.s ol{margin:0 0 10px;padding-left:22px}
+.s li{line-height:28px;margin:0 0 6px}
+.s .q{font-size:30px;line-height:36px;margin:2px 0 10px}
+.s .sm{font-size:15px;line-height:24px}
+.s .ft{margin-top:auto;margin-bottom:0;padding-top:8px;font-size:13px;color:var(--soft);line-height:20px}
+.s a{color:var(--blue)}
+.s .home{font-size:15px;line-height:24px;background:color-mix(in srgb,var(--hl) 55%,transparent);padding:4px 10px;border-radius:6px;margin:-4px 0 12px}
+.s .home::before{content:"→ "}
+.s .tip{background:var(--paper);border:2px dashed var(--ink);border-radius:8px;padding:8px 12px;font-size:15px;line-height:25px;margin-top:auto}
+.s.cover h3{font-size:50px;line-height:54px;margin-top:auto}
+.s.cover .lead{font-size:18px;font-weight:700;line-height:30px}
+.s.end .src{font-size:13px;line-height:21px;color:var(--soft)}
+.kv{display:grid;gap:8px;margin:0 0 10px}
+.kv div{display:grid;border-bottom:1px solid var(--rule);padding:0 0 6px}
+.kv .k{font-size:13px;color:var(--soft);line-height:18px}
+.kv b{font-size:20px;line-height:28px}
+.kv i{font-style:normal;font-size:16px;margin-left:4px}
+.kv small{font-size:13px;color:var(--soft);line-height:18px}
+.kv.two b{font-size:24px;line-height:34px}
+.cal{list-style:none;padding-left:0!important}
+.cal li{font-size:15px;line-height:24px;margin:0 0 10px}
+.cal li b{display:block;color:var(--red)}
+.cn .nav{display:flex;justify-content:center;align-items:center;gap:16px;margin:4px 0}
+.cn .nav button,.all button{font:inherit;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.cn .nav button{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+.cnt{font:400 26px/30px "Nanum Pen Script",cursive;min-width:4.5em;text-align:center}
+.all{text-align:center;margin:6px 0 0}
+.all button{font-size:15px;line-height:20px;min-height:44px;padding:8px 18px;border-radius:22px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cn.grid .rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));overflow:visible;scroll-snap-type:none}
+.cn.grid .s{aspect-ratio:auto}
+.cn.grid .nav{display:none}
+@media(max-width:600px){.s{flex-basis:92%;padding:16px 16px 12px}.s h3{font-size:32px;line-height:36px}.s.cover h3{font-size:40px;line-height:44px}.s .q{font-size:26px;line-height:32px}.s li,.s p{font-size:15px;line-height:26px}.mini{font-size:14px;line-height:24px}.mini th,.mini td{padding:1px 3px}}
+@media(prefers-reduced-motion:reduce){.cn .rail{scroll-behavior:auto}}
+.lens{list-style:none;padding-left:0!important;margin:0 0 10px}
+.lens li{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;border-bottom:1px solid var(--rule);padding:4px 0;margin:0;color:var(--soft);font-size:15px}
+.lens li b{font:400 26px/30px "Nanum Pen Script",cursive;min-width:2.2em}
+.lens li i{font-style:normal;font-size:13px;margin-left:auto}
+.lens li.on{color:var(--ink)}
+.lens li.on b{background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 88%,transparent 88%)}
+.lens li.on i{color:var(--red);font-weight:700}
+.mini.focus td{vertical-align:top;line-height:22px;font-size:14px;padding-block:4px}
+.mini.focus td:nth-child(2){font-weight:700;width:9.5em}.mini.focus .biz{display:block;font-weight:400;font-size:12px;line-height:17px;color:var(--soft);margin:0;white-space:normal}
+.mini.focus small{color:var(--soft);font-size:12px;margin-left:4px;white-space:nowrap}
+.s .who{font-size:14px;line-height:22px;background:var(--paper);border-left:4px solid var(--blue);padding:6px 10px;border-radius:0 6px 6px 0}
+@media(max-width:600px){.mini.focus td:nth-child(2){white-space:normal}}
+/* 공책 정리형 overrides */
+.page{background-image:none;padding:36px clamp(16px,5vw,48px) 40px;border-radius:16px;max-width:880px}
+.page::before{display:none}
+body{line-height:1.7}
+.series{font-size:14px;color:var(--soft);margin:0 0 2px;letter-spacing:.02em}
+h1{font-size:52px;line-height:1.1;margin:0 0 6px}
+.date{font-size:14px;margin:0 0 14px}
+.pv{background:var(--mint)}
+.chips button{border-width:1.5px;border-radius:20px}
+.s{border:1.5px solid var(--ink);border-radius:14px;background-image:none;box-shadow:none;line-height:1.7;padding:22px 22px 16px}
+.s h3{font-size:36px;line-height:1.1}
+.s li{line-height:1.65}
+.s .tip{border:0;background:var(--mint);border-radius:8px;transform:none}
+.s.c-mint .tip{background:var(--paper)}
+.s .home{background:var(--mint);border-radius:8px;padding:8px 12px;margin:0 0 12px;line-height:1.6}
+.s.c-mint .home{background:var(--paper)}
+.s .lab .no{border-width:1.5px;transform:none}
+.cn .nav button,.all button{border-width:1.5px}
+.mini td,.mini th{border-bottom-style:dashed}
+@media(max-width:600px){h1{font-size:40px}.page{padding:24px 16px 32px}.s h3{font-size:30px}}
+/* 머리 정리 */
+.pv{background:none;padding:0;font-size:13px;color:var(--soft);margin:0 0 16px}
+.series{font-size:14px;font-weight:700;color:var(--blue);margin:0 0 4px}
+h1{font-size:44px;line-height:1.12}
+.date{font-size:14px;margin:0 0 18px}
+.chips{flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:0 0 12px;padding:0 0 2px;border-bottom:1px solid var(--rule);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;border-radius:0;background:none;color:var(--soft);font-size:15px;min-height:44px;padding:8px 10px;border-bottom:3px solid transparent}
+.chips button.on{background:none;color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+@media(max-width:600px){h1{font-size:34px}}
+.lens li a{margin-left:auto;font-size:13px;color:var(--blue);text-decoration:none;white-space:nowrap;padding:6px 0}
+.lens li a:focus-visible{outline:2px solid var(--blue)}
 </style>
+</head>
 <body>
-
 <div class="desk"><div class="page">
-<h1>항공주 52주 최고, 비행기표도 싸질까? ✎</h1>
-<p class="date">2026년 12월 15일(화) · 온트 AI 시대 돈의 흐름을 읽기 · 그날 브리핑</p>
+<p class="series">AI 시대 경제흐름</p>
+<h1>항공주 52주 최고, 비행기표도 싸질까?</h1>
+<p class="date">2026년 12월 15일 화요일</p>
 
-<h2><span class="no">1</span>한눈에 보기</h2>
+<nav class="chips" id="chips" aria-label="카드 바로 가기"></nav>
+
+<div class="cn" id="cn">
+<div class="rail" id="rail" tabindex="0" aria-label="12월 15일 AI 시대 경제흐름 카드뉴스">
+
+<section class="s c-note cover" data-sec="표지"><span class="pg">1/20</span>
+<p class="lab">AI 시대 경제흐름 · 12/15(화)</p>
+<h3>유가 내리자 항공주 52주 최고… 겨울방학 비행기표도 싸질까?</h3>
 <p class="lead">어제 코스피는 <span class="hl">+1.32% 반등</span>, 그런데 밤사이 미국은 다시 <span class="pk">-1%대</span>.</p>
+<p class="ft">옆으로 넘겨 봐 → · 투자 권유 아님</p>
+</section>
+
+<section class="s" data-sec="요약"><span class="pg">2/20</span>
+<p class="lab"><span class="no">1</span>한눈에 보기</p>
+<h3>오늘 꼭 알 3가지</h3>
 <ol>
 <li><b>미국</b> AI 데이터센터 돈줄 걱정 + 'AI 해킹' 걱정 → 은행주까지 ↓(JP모건 -2.91%).</li>
-<li><b>항공주</b> 유가 하락 덕에 대한항공·제주항공·진에어 52주 최고가.</li>
+<li><b>항공주</b> 유가 하락 덕에 대한항공·제주항공·진에어 <span class="hl">52주 최고가</span>.</li>
 <li><b>유가</b> 호르무즈 해협 유조선 5척 화재 소식에 WTI 다시 +0.41%.</li>
 </ol>
+</section>
 
-<p><b>📊 오늘의 지표 5개</b></p>
-<div class="ind">
-<div class="card"><div class="k">원·달러 환율 · 12/14 15:30</div><div class="vv">1,322.3원<span class="ch dn">-5.4원</span></div><div class="why">올해 최저 1,314.4원과 가까움</div></div>
-<div class="card"><div class="k">S&amp;P500 / 나스닥 · 12/14(현지)</div><div class="vv">6,984.58<span class="ch dn">-1.15%</span></div><div class="why">나스닥 23,308.75(-1.18%) · 장중 +1.4%에서 뒤집힘</div></div>
-<div class="card"><div class="k">코스피 · 12/14 마감</div><div class="vv">5,131.24<span class="ch up">+1.32%</span></div><div class="why">금요일 급락 뒤 반발 매수</div></div>
-<div class="card"><div class="k">미국 10년 국채금리 · 12/14 오후</div><div class="vv">4.900%<span class="ch up">+0.018%p</span></div><div class="why">추가 금리 인상 전망</div></div>
-<div class="card"><div class="k">국제유가 WTI · 12/14</div><div class="vv">77.52달러<span class="ch up">+0.41%</span></div><div class="why">호르무즈 유조선 화재·사우디 감산</div></div>
+<section class="s" data-sec="지표"><span class="pg">3/20</span>
+<p class="lab"><span class="no">1</span>📊 오늘의 지표 6개</p>
+<div class="kv">
+<div><span class="k">원·달러 환율 · 12/14 15:30</span><b>1,322.3원 <i class="dn">-5.4원</i></b><small>올해 최저 1,314.4원과 가까움</small></div>
+<div><span class="k">S&amp;P500 · 12/14(현지)</span><b>6,984.58 <i class="dn">-1.15%</i></b><small>나스닥 23,308.75(-1.18%) · 장중 +1.4%에서 뒤집힘</small></div>
+<div><span class="k">코스피 · 12/14 마감</span><b>5,131.24 <i class="up">+1.32%</i></b><small>금요일 급락 뒤 반발 매수</small></div>
+<div><span class="k">미국 10년 국채금리 · 12/14 오후</span><b>4.900% <i class="up">+0.018%p</i></b><small>추가 금리 인상 전망</small></div>
+<div><span class="k">국제유가 WTI · 12/14</span><b>77.52달러 <i class="up">+0.41%</i></b><small>호르무즈 유조선 화재·사우디 감산</small></div>
+<div><span class="k">금값 · 12/15 0시(국내) · 12/14(국제)</span><b>1돈 살 때 691,000원</b><small>팔 때 600,000원 · 국제 온스당 3,710.6달러(-0.9%) · 한국금거래소</small></div>
 </div>
+<p class="home">우리 집은? 돌반지·금반지 1돈 살 때와 팔 때 차이가 9만 1천 원. 미국 금리가 더 오를 수 있다는 전망에 금값은 주춤</p>
+<p class="sm">🌍 시총 Top10: TSMC 9→8위, 아람코 8→9위 · 삼성전자 16위 <span class="legend">(전체 표·회사별 집중 분야는 월요일 노트)</span></p>
+</section>
 
-<p><b>🌍 세계 시가총액 Top10</b> <span class="legend">(12/14 미국장 시작 전 기준, companiesmarketcap)</span></p>
-<table class="mini">
-<tr><th>순위</th><th>회사</th><th>나라</th><th style="text-align:right">시가총액</th></tr>
-<tr><td>1</td><td>애플</td><td>미국</td><td class="n">약 4.92조 달러</td></tr>
-<tr><td>2</td><td>마이크로소프트</td><td>미국</td><td class="n">약 3.27조 달러</td></tr>
-<tr><td>3</td><td>알파벳(구글)</td><td>미국</td><td class="n">약 3.26조 달러</td></tr>
-<tr><td>4</td><td>엔비디아</td><td>미국</td><td class="n">약 3.06조 달러</td></tr>
-<tr><td>5</td><td>아마존</td><td>미국</td><td class="n">약 2.73조 달러</td></tr>
-<tr><td>6</td><td>스페이스X</td><td>미국</td><td class="n">약 1.97조 달러</td></tr>
-<tr><td>7</td><td>메타(페이스북)</td><td>미국</td><td class="n">약 1.76조 달러</td></tr>
-<tr><td>8</td><td>TSMC</td><td>대만</td><td class="n">약 1.72조 달러</td></tr>
-<tr><td>9</td><td>사우디 아람코</td><td>사우디</td><td class="n">약 1.70조 달러</td></tr>
-<tr><td>10</td><td>브로드컴</td><td>미국</td><td class="n">약 1.67조 달러</td></tr>
-</table>
-<p>삼성전자는 <b>16위</b>, 약 8,614억 달러.<br><span class="hl">어제와 달라진 점</span>: TSMC 9→8위, 아람코 8→9위. 그날 밤 미국 하락은 아직 반영 전.</p>
+<section class="s" data-sec="세계"><span class="pg">4/20</span>
+<p class="lab"><span class="no">2</span>나라별 경제 뉴스 ①</p>
+<h3>미국 · 유럽</h3>
+<p><b>미국</b> 다우 -1.01%, S&amp;P500 -1.15%, 나스닥 -1.18%. 메타 -4.03%, 엔비디아 -3.07%, 테슬라 +3.84%. 장 마감 뒤 오라클은 클라우드 매출 +80% 발표 → 시간외 4.5% 안팎 ↑.</p>
+<p class="home">우리 집은? 미국 금리가 더 오를 수 있다는 전망이 남아 있어 우리 대출금리도 쉽게 안 내려올 수 있다</p>
+<p><b>유럽</b> 새 소식 없음. 12/17 유럽·영국 금리 결정(0.25%p 인상 예상).</p>
+<p class="home">우리 집은? 유럽 여행·직구는 결정 뒤 유로 환율 확인</p>
+</section>
 
-<h2><span class="no">2</span>나라별 경제 뉴스</h2>
-<ul>
-<li><b>미국</b> 다우 -1.01%, S&amp;P500 -1.15%, 나스닥 -1.18%. 메타 -4.03%, 엔비디아 -3.07%, 테슬라 +3.84%. 장 마감 뒤 오라클은 클라우드 매출 +80% 발표 → 시간외 4.5% 안팎 ↑.<br>→ <b>우리 집은?</b> 미국 금리가 더 오를 수 있다는 전망이 남아 있어 우리 대출금리도 쉽게 안 내려올 수 있다</li>
-<li><b>유럽</b> 새 소식 없음. 12/17 유럽·영국 금리 결정(0.25%p 인상 예상).<br>→ <b>우리 집은?</b> 유럽 여행·직구는 결정 뒤 유로 환율 확인</li>
-<li><b>전쟁 중인 나라</b> 이란 해군 "호르무즈 해협에서 유조선 5척 화재(기뢰 추정)". OPEC "사우디 지난달 생산 10% 넘게 감소". 러·우는 새 소식 없음.<br>→ <b>우리 집은?</b> 지난주 크게 내린 유가가 다시 흔들릴 수 있다 → 기름값 내려가는 속도가 느려질 수도</li>
-<li><b>중국</b> 시진핑 마이애미 도착. 15일(현지) 저녁 트럼프와 마러라고 만찬. 무역휴전 연장엔 중국이 아직 확답 피함.<br>→ <b>우리 집은?</b> 휴전이 이어지면 중국 직구 물건값·우리 수출에 좋은 쪽. 결과는 한국 시간 16일 오전쯤</li>
-<li><b>일본</b> 새 소식 없음. 12/18 일본 금리 결정(0.25%p 인상 예상).</li>
+<section class="s" data-sec="세계"><span class="pg">5/20</span>
+<p class="lab"><span class="no">2</span>나라별 경제 뉴스 ②</p>
+<h3>전쟁 중인 나라 · 중국 · 일본</h3>
+<p><b>전쟁 중인 나라</b> 이란 해군 "호르무즈 해협에서 유조선 5척 화재(기뢰 추정)". OPEC "사우디 지난달 생산 10% 넘게 감소". 러·우는 새 소식 없음.</p>
+<p class="home">우리 집은? 지난주 크게 내린 유가가 다시 흔들릴 수 있다 → 기름값 내려가는 속도가 느려질 수도</p>
+<p><b>중국</b> 시진핑 마이애미 도착. 15일(현지) 저녁 트럼프와 마러라고 만찬. 무역휴전 연장엔 중국이 아직 확답 피함.</p>
+<p class="home">우리 집은? 휴전이 이어지면 중국 직구 물건값·우리 수출에 좋은 쪽. 결과는 한국 시간 16일 오전쯤</p>
+<p><b>일본</b> 새 소식 없음. 12/18 일본 금리 결정(0.25%p 인상 예상).</p>
+</section>
+
+<section class="s" data-sec="세계"><span class="pg">6/20</span>
+<p class="lab"><span class="no">3</span>나라별 주요 이슈</p>
+<h3>AI 공격 경고, G20</h3>
+<p><b>미국</b> JP모건 회장·MS 사장이 의원들에게 "AI 사이버 공격이 은행 등 핵심 시설을 마비시킬 수 있다"고 경고(12/8 비공개, 악시오스 보도).</p>
+<p><b>G20</b> 마이애미에서 14~15일(현지). 그 밖의 나라는 새 소식 없음.</p>
+</section>
+
+<section class="s c-note" data-sec="AI 렌즈"><span class="pg">7/20</span>
+<p class="lab"><span class="no">4</span>AI 시대 렌즈</p>
+<h3>같은 AI 뉴스, 5가지 눈으로</h3>
+<p class="sm"><b>고르는 기준</b>: 최근 일주일 안에 나온 기사 중 날짜·출처가 확인되고, 우리 생활(돈·일·아이·가게)과 이어지는 것만. 없으면 억지로 안 채워.</p>
+<ul class="lens">
+<li class="on"><b>경제</b> 돈은 어디로 가나? <a href="#" data-to="8">8번 카드 →</a></li>
+<li class="on"><b>기술</b> AI는 어디까지 왔나? <a href="#" data-to="9">9번 카드 →</a></li>
+<li class="on"><b>노동</b> 어떤 일이 바뀌나? <a href="#" data-to="10">10번 카드 →</a></li>
+<li class="on"><b>교육</b> 아이는 뭘 배워야 하나? <a href="#" data-to="10">10번 카드 맨 아래 →</a></li>
+<li class="on"><b>사업</b> 어떤 시장이 생기나? <a href="#" data-to="11">11번 카드 →</a></li>
 </ul>
+</section>
 
-<h2><span class="no">3</span>나라별 주요 이슈</h2>
-<div class="ind">
-<div class="card"><div class="k">미국</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">JP모건 회장·MS 사장이 의원들에게 "AI 사이버 공격이 은행 등 핵심 시설을 마비시킬 수 있다"고 경고(12/8 비공개, 악시오스 보도).</div></div>
-<div class="card"><div class="k">G20</div><div class="why" style="font-size:16px;line-height:26px;color:var(--ink)">마이애미에서 14~15일(현지). 그 밖의 나라는 새 소식 없음.</div></div>
-</div>
-
-<h2><span class="no">4</span>AI 시대 이슈</h2>
+<section class="s" data-sec="AI 렌즈"><span class="pg">8/20</span>
+<p class="lab"><span class="no">4</span>렌즈 · 경제 · 돈은 어디로?</p>
 <p class="q">AI 해킹 걱정에 왜 은행 주가가 빠져?</p>
 <ul>
 <li>은행은 돈과 정보가 모인 곳. AI가 똑똑해질수록 공격도 강해질 수 있다는 걱정 → JP모건 -2.91%, 뱅크오브아메리카 -2.36%, 웰스파고 -2.21%.</li>
 <li>반대로 오라클은 AI용 클라우드 매출 +80% → AI 수요 자체는 아직 크다는 신호.</li>
 </ul>
-<div class="sticky mint">우리 집 보안 3가지: ① 은행·카드 앱 비밀번호 서로 다르게 ② 2단계 인증(문자·앱으로 한 번 더 확인) 켜기 ③ 모르는 링크는 안 누르기. 아이와 같이 연습 ✦</div>
+<div class="tip">우리 집 보안 3가지: ① 은행·카드 앱 비밀번호 서로 다르게 ② 2단계 인증 켜기 ③ 모르는 링크는 안 누르기 ✦</div>
+</section>
 
-<h2><span class="no">5</span>국내 경제</h2>
+<section class="s" data-sec="AI 렌즈"><span class="pg">9/20</span>
+<p class="lab"><span class="no">4</span>렌즈 · 기술 · a16z Frontier 12/10</p>
+<h3>AI가 인터넷 '자물쇠'를 연다고?</h3>
+<p class="who">a16z가 뭐야? 미국 실리콘밸리 투자회사 '앤드리슨 호로위츠'. a와 z 사이 글자가 16개라 a16z. AI·크립토 회사에 많이 투자하고, 매주 1~2번 뉴스레터를 내.</p>
+<p>"AI가 은행·국가 보안까지 뚫었다"는 걱정에 a16z 결론: <b>뚫린 건 아니다.</b></p>
+<p>다만 암호(결제·비밀번호를 지키는 수학 자물쇠)는 <span class="pk">증명이 아니라 믿음</span>이었고, AI는 약한 곳을 사람보다 빨리 찾아. 그래서 암호도 <span class="hl">앱처럼 자주 업데이트</span>하는 시대(구글 크롬도 일부 옛 인증 키 정리 예정).</p>
+<p class="home">우리 집은? 업데이트 알림 오면 바로 설치. 예금 옮길 일은 아님</p>
+<p class="ft"><a href="https://a16zfrontier.substack.com/p/ai-is-telling-us-the-truth-about">원문 (a16z Frontier, 12/10)</a> · AI·크립토 투자사 시각이 섞여 있음</p>
+</section>
+
+<section class="s c-mint" data-sec="AI 렌즈"><span class="pg">10/20</span>
+<p class="lab"><span class="no">4</span>렌즈 · 노동 · 경총 조사(12/6 발표)</p>
+<h3>AI 쓰는 회사 43.7% "신입 채용 줄 것"</h3>
+<p>100인 이상 기업 395곳 중 <span class="hl">99.5%가 이미 AI 사용</span>. 신입 채용 전망은 대기업 축소 49.5%, 중소기업은 오히려 확대 45.7%.</p>
+<p>줄어들 거라는 응답이 가장 많은 일: 사무·행정 67.2%, 영업·고객상담 60.3%.</p>
+<p class="home"><b>교육 렌즈</b> · 채용에 'AI 활용 능력'을 반영했거나 준비 중인 회사 90.1%. 아이에겐 AI를 쓰고 결과를 확인하는 습관이 기본기</p>
+<p class="ft"><a href="https://www.alphabiz.co.kr/news/articleView.html?idxno=202030">알파경제(경총 조사, 12/7)</a></p>
+</section>
+
+<section class="s" data-sec="AI 렌즈"><span class="pg">11/20</span>
+<p class="lab"><span class="no">4</span>렌즈 · 사업 · 스타트업 800명 조사(12/10)</p>
+<h3>"내년엔 돈 버는 AI만 살아남는다"</h3>
+<p>AI를 회사에 들인 창업자 <span class="hl">77.0%</span>, 그중 97.4%가 "일이 빨라졌다". 절반 넘게 <b>새 채용·외주를 줄이거나 멈춤</b>.</p>
+<p>투자 돈은 '멋진 기술'보다 <span class="pk">매출로 증명하는 회사</span>에 몰려. 요즘 고민은 "AI에게 일을 어디까지 맡길까".</p>
+<p class="home"><b>우리 집은?</b> 작은 가게·1인 사업도 서류·홍보·고객 응대를 AI에 맡기는 흐름. 새 시장은 'AI를 팔기'보다 'AI로 일을 줄여 주기'에서 생기는 중</p>
+<p class="ft"><a href="https://news.mtn.co.kr/article/2026121014534782494">머니투데이방송(스타트업얼라이언스 리포트, 12/10)</a></p>
+</section>
+
+<section class="s" data-sec="국내"><span class="pg">12/20</span>
+<p class="lab"><span class="no">5</span>국내 경제</p>
 <p class="q">유가가 내리면 왜 항공주가 올라?</p>
 <ul>
 <li><b>코스피</b> 5,131.24(+1.32%), 코스닥 734.17(+3.71%). 외국인 -9,630억 원, 기관 +4,190억 원. 삼성전자 -0.23%, SK하이닉스 +2.23%.</li>
@@ -152,10 +301,18 @@ blockquote{margin:0 0 24px;padding:8px 16px;border-left:4px solid var(--margin);
 <li><b>환율</b> 1,322.3원(-5.4원). 올해 최저 1,314.4원 근처 → 직구·환전엔 나쁘지 않은 수준.</li>
 <li>어제 한은 총재 물가 점검 설명회 내용은 아직 기사로 확인 못 함.</li>
 </ul>
-<div class="sticky pink">비행기표엔 '유류할증료'가 붙는다. 보통 한 달 전 기름값으로 다음 달 금액이 정해져 → 겨울방학 여행표는 다음 달 유류할증료 발표도 같이 보기</div>
+</section>
 
-<h2><span class="no">6</span>집값 (전국, 12/7 기준)</h2>
-<p>새 주간 통계 없음. 다음 발표는 <b>12/17(목)</b>, 같은 날 은행 대출 연체율도.</p>
+<section class="s c-pink" data-sec="국내"><span class="pg">13/20</span>
+<p class="lab"><span class="no">5</span>엄마 메모 · 겨울방학 여행</p>
+<h3>비행기표엔 '유류할증료'가 붙어</h3>
+<p>보통 <span class="hl">한 달 전 기름값</span>으로 다음 달 금액이 정해져.</p>
+<p>→ 겨울방학 여행표는 다음 달 유류할증료 발표도 같이 보기.</p>
+</section>
+
+<section class="s" data-sec="집값"><span class="pg">14/20</span>
+<p class="lab"><span class="no">6</span>집값 (전국, 12/7 기준)</p>
+<h3>새 주간 통계는 12/17(목)</h3>
 <table class="mini">
 <tr><th>지역</th><th style="text-align:right">매매</th><th style="text-align:right">전세</th></tr>
 <tr><td>전국</td><td class="n">+0.02%</td><td class="n">+0.07%</td></tr>
@@ -164,21 +321,43 @@ blockquote{margin:0 0 24px;padding:8px 16px;border-left:4px solid var(--margin);
 <tr><td>경기</td><td class="n">+0.10%</td><td class="n">+0.15%</td></tr>
 <tr><td>지방</td><td class="n">-0.01%</td><td class="n">+0.02%</td></tr>
 </table>
+<p class="sm">다음 발표 12/17(목), 같은 날 은행 대출 연체율도.</p>
+<p class="ft">한국부동산원 주간 아파트가격동향</p>
+</section>
 
-<h2><span class="no">7</span>코인 트렌드</h2>
+<section class="s" data-sec="코인"><span class="pg">15/20</span>
+<p class="lab"><span class="no">7</span>코인 트렌드</p>
+<div class="kv two">
+<div><span class="k">비트코인</span><b>46,825.70달러 <i class="dn">-2.29%</i></b></div>
+<div><span class="k">이더리움</span><b>1,448.40달러 <i class="dn">-1.85%</i></b></div>
+</div>
+<p>미국 증시 따라 약세. 빚을 내 크게 거는 파생상품 거래량이 하루 새 63.42% ↑.</p>
+<p>빚낸 거래가 늘면 가격이 더 크게 흔들린다. <span class="hl">생활비·비상금과는 꼭 분리</span>.</p>
+<p class="ft">12/15 새벽 4:59, 토큰포스트 · 투자 권유 아님</p>
+</section>
+
+<section class="s c-pink" data-sec="교육"><span class="pg">16/20</span>
+<p class="lab"><span class="no">8</span>교육 · 영유아 (국회 예산 통과)</p>
+<h3>내년부터 육아 지원이 이렇게 바뀌어</h3>
 <ul>
-<li><b>비트코인</b> 46,825.70달러(-2.29%) · <b>이더리움</b> 1,448.40달러(-1.85%) <span class="legend">(12/15 새벽 4:59, 토큰포스트)</span></li>
-<li>미국 증시 따라 약세. 빚을 내 크게 거는 파생상품 거래량이 하루 새 63.42% ↑.</li>
+<li><b>아동수당</b> 월 10만 원 → <span class="hl">20만 원</span>(지방우대지역 30만 원). 나이도 2030년까지 만 13세 미만으로 넓힘.</li>
+<li><b>아이맞이지원금</b> 부모급여·첫만남이용권을 합쳐 첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원.</li>
+<li><b>집에서 키우면</b> 0~1세가 어린이집 안 다니면 월 30만 원 더.</li>
+<li><b>유아 무상교육·보육</b> 만 4~5세 → <span class="hl">만 3세까지</span>(정부안 기준, 2027년).</li>
 </ul>
-<p>빚낸 거래가 늘면 가격이 더 크게 흔들린다. <span class="hl">생활비·비상금과는 꼭 분리</span>. (투자 권유 아님)</p>
+<p class="home"><b>우리 집은?</b> 2027년 7월 시행, 1월 1일 이후 태어난 아이부터 소급. 이미 태어난 아이 적용 범위는 기사마다 달라 1월 복지로 공지로 확인하기</p>
+<p class="ft"><a href="https://www.ibabynews.com/news/articleView.html?idxno=157557">베이비뉴스(12/3, 12/14 수정)</a> · <a href="https://www.etoday.co.kr/news/view/2620396">이투데이(만 3세 무상교육 정부안, 9/1)</a></p>
+</section>
 
-<h2><span class="no">8</span>교육</h2>
-<ul>
-<li>교육부 '방과후 돌봄·교육' 우수사례 83점 표창(12/11). 사례집은 방과후 온라인 플랫폼 <b>'늘봄허브'</b>에 공개 예정 → 우리 학교 돌봄 아이디어 찾아보기 좋다</li>
-<li>수능 성적 온라인 발급 마감 2027년 1월 7일(목) 오후 6시</li>
-</ul>
+<section class="s" data-sec="교육"><span class="pg">17/20</span>
+<p class="lab"><span class="no">8</span>교육 · 초중고</p>
+<h3>돌봄 아이디어, 수능 성적 발급</h3>
+<p>교육부 '방과후 돌봄·교육' 우수사례 83점 표창(12/11). 사례집은 방과후 온라인 플랫폼 <b>'늘봄허브'</b>에 공개 예정 → 우리 학교 돌봄 아이디어 찾아보기 좋다</p>
+<p>수능 성적 온라인 발급 마감 <span class="hl">2027년 1월 7일(목) 오후 6시</span></p>
+</section>
 
-<h2><span class="no">9</span>다가오는 일정</h2>
+<section class="s" data-sec="일정"><span class="pg">18/20</span>
+<p class="lab"><span class="no">9</span>다가오는 일정</p>
 <ul class="cal">
 <li><b>12/15(화)</b> 11월 수출입물가 · 금통위 의사록(16시) · 밤에 미국 생산자물가</li>
 <li><b>12/16(수)</b> 오전 미·중 만찬 결과 나올 수도 · 밤에 미국 소매판매</li>
@@ -186,17 +365,45 @@ blockquote{margin:0 0 24px;padding:8px 16px;border-left:4px solid var(--margin);
 <li><b>12/18(금)</b> 일본 금리 결정 · 통합 부채증명서 서비스 시작</li>
 <li><b>12/20(일)</b> 한은 '인플레이션 안정화 경로' 보고서</li>
 </ul>
+</section>
 
-<h2><span class="no">10</span>오늘의 용어: 유류할증료</h2>
-<p class="q">유류할증료가 뭐야?</p>
+<section class="s c-note" data-sec="용어"><span class="pg">19/20</span>
+<p class="lab"><span class="no">10</span>오늘의 용어</p>
+<h3>유류할증료</h3>
 <p>비행기표·배표에 붙는 <span class="hl">'기름값 추가 요금'</span>. 항공유가 오르면 커지고 내리면 작아진다. 보통 한 달 전 기름값으로 다음 달 금액이 정해진다.</p>
-<div class="sticky">비유: 택시 '심야 할증'처럼, 기름값이라는 상황에 따라 붙는 추가 요금 ✦</div>
+<p class="tip">비유: 택시 '심야 할증'처럼, 기름값이라는 상황에 따라 붙는 추가 요금 ✦</p>
+</section>
 
-<p class="next"><a href="notes.html">☰ 경제 노트 목차</a> · ← 지난 노트: <a href="1214.html">외국인 5.8조 팔고 간 한 주, 이번 주는?</a></p>
-<p class="src">출처: <a href="https://supple.kr/news/cmxnsdd60298uvrxhpcpfy7u3">서플·뉴시스(뉴욕증시, 12/15)</a> · <a href="https://www.blockmedia.co.kr/archives/1179018">블록미디어(뉴욕증시, 12/15)</a> · <a href="https://www.news1.kr/world/international-economy/6386686">뉴스1(오라클, 12/15)</a> · <a href="https://supple.kr/news/cmxno364sylq2vrxhivw13c7k">서플(미 국채, 12/15)</a> · <a href="https://www.etoday.co.kr/news/view/2660760">이투데이(국제유가, 12/15)</a> · <a href="https://supple.kr/news/cmxmyd9endosgvrxhca40pnka">머니투데이(코스피·항공주, 12/14)</a> · <a href="https://www.tokenpost.kr/news/insights/454685">토큰포스트(환율, 12/14)</a> · <a href="https://www.tokenpost.kr/news/briefing/455054">토큰포스트(코인, 12/15)</a> · <a href="https://www.fnnews.com/news/202612140303252298">파이낸셜뉴스·연합(G20, 12/14)</a> · <a href="https://supple.kr/news/cmximz7i71w88vrxh0ju7dmlr">서플(AI 사이버 경고, 12/11)</a> · <a href="https://www.newspim.com/news/view/20261210000188">뉴스핌(방과후 돌봄, 12/10)</a> · <a href="https://www.newspim.com/news/view/20261211001022">뉴스핌(금융일정, 12/11)</a> · <a href="https://companiesmarketcap.com/">companiesmarketcap(시총)</a> · 한국부동산원 주간 아파트가격동향 · 투자 권유 아님</p>
-<p class="foot">— 꾸준히, 흐름 읽기 ✦</p>
+<section class="s end" data-sec="출처"><span class="pg">20/20</span>
+<p class="lab">출처 · 다음 노트</p>
+<h3>— 꾸준히, 흐름 읽기 ✦</h3>
+<p class="src"><a href="https://supple.kr/news/cmxnsdd60298uvrxhpcpfy7u3">서플·뉴시스(뉴욕증시, 12/15)</a> · <a href="https://www.blockmedia.co.kr/archives/1179018">블록미디어(뉴욕증시, 12/15)</a> · <a href="https://www.news1.kr/world/international-economy/6386686">뉴스1(오라클, 12/15)</a> · <a href="https://supple.kr/news/cmxno364sylq2vrxhivw13c7k">서플(미 국채, 12/15)</a> · <a href="https://www.etoday.co.kr/news/view/2660760">이투데이(국제유가, 12/15)</a> · <a href="https://supple.kr/news/cmxmyd9endosgvrxhca40pnka">머니투데이(코스피·항공주, 12/14)</a> · <a href="https://www.tokenpost.kr/news/insights/454685">토큰포스트(환율, 12/14)</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3781885">국제뉴스(금값, 12/15)</a> · <a href="https://www.tokenpost.kr/news/briefing/455054">토큰포스트(코인, 12/15)</a> · <a href="https://www.fnnews.com/news/202612140303252298">파이낸셜뉴스·연합(G20, 12/14)</a> · <a href="https://supple.kr/news/cmximz7i71w88vrxh0ju7dmlr">서플(AI 사이버 경고, 12/11)</a> · <a href="https://a16zfrontier.substack.com/p/ai-is-telling-us-the-truth-about">a16z Frontier(12/10)</a> · <a href="https://www.alphabiz.co.kr/news/articleView.html?idxno=202030">알파경제(경총 AI 채용 조사, 12/7)</a> · <a href="https://news.mtn.co.kr/article/2026121014534782494">머니투데이방송(스타트업, 12/10)</a> · <a href="https://www.ibabynews.com/news/articleView.html?idxno=157557">베이비뉴스(육아 지원, 12/3)</a> · <a href="https://www.etoday.co.kr/news/view/2620396">이투데이(만 3세 무상교육, 9/1)</a> · <a href="https://www.newspim.com/news/view/20261210000188">뉴스핌(방과후 돌봄, 12/10)</a> · <a href="https://www.newspim.com/news/view/20261211001022">뉴스핌(금융일정, 12/11)</a> · <a href="https://companiesmarketcap.com/">companiesmarketcap(시총)</a> · 한국부동산원 주간 아파트가격동향 · 투자 권유 아님</p>
+<p class="ft"><a href="notes.html">☰ AI 시대 경제흐름 목차</a> · ← 지난 노트: <a href="1214.html">외국인 5.8조 팔고 간 한 주, 이번 주는?</a></p>
+</section>
+
+</div>
+<div class="nav"><button id="pv" aria-label="이전 카드">‹</button><span class="cnt" id="cnt" aria-live="polite">1 / 20</span><button id="nx" aria-label="다음 카드">›</button></div>
+<p class="all"><button id="all" aria-pressed="false">카드 전체 펼쳐 보기</button></p>
+</div>
+
 </div></div>
 
+<script>
+{const r=document.getElementById('rail'),ss=[...r.children],ch=document.getElementById('chips'),cnt=document.getElementById('cnt'),cn=document.getElementById('cn'),allB=document.getElementById('all');
+const secs=[...new Set(ss.map(s=>s.dataset.sec))].filter(n=>!['표지','출처'].includes(n));
+ch.innerHTML=secs.map(n=>'<button data-s="'+n+'">'+n+'</button>').join('');
+const cbs=[...ch.children];let cur=0;
+const set=i=>{cur=i;cnt.textContent=(i+1)+' / '+ss.length;const sec=ss[i].dataset.sec;cbs.forEach(b=>b.classList.toggle('on',b.dataset.s===sec))};
+const go=i=>{i=Math.max(0,Math.min(ss.length-1,i));if(cn.classList.contains('grid')){ss[i].scrollIntoView({block:'start'});return}r.scrollTo({left:ss[i].offsetLeft-r.offsetLeft-(r.clientWidth-ss[i].offsetWidth)/2})};
+cbs.forEach(b=>b.onclick=()=>go(ss.findIndex(s=>s.dataset.sec===b.dataset.s)));
+document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+const near=()=>{const c=r.scrollLeft+r.clientWidth/2;let b=0,d=1e9;ss.forEach((s,k)=>{const m=s.offsetLeft-r.offsetLeft+s.offsetWidth/2,x=Math.abs(m-c);if(x<d){d=x;b=k}});return b};
+r.addEventListener('scroll',()=>set(near()),{passive:true});
+allB.onclick=()=>{const on=cn.classList.toggle('grid');allB.setAttribute('aria-pressed',on);allB.textContent=on?'카드뉴스로 넘겨 보기':'카드 전체 펼쳐 보기';if(!on)go(cur)};
+document.querySelectorAll('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.to-1)});
+set(0);}
+</script>
 <script src="/ont-track.js" defer></script>
 </body>
 </html>
