@@ -171,10 +171,13 @@ h1{font-size:44px;line-height:1.12}
 @media(max-width:600px){h1{font-size:34px}}
 .lens li a{margin-left:auto;font-size:13px;color:var(--blue);text-decoration:none;white-space:nowrap;padding:6px 0}
 .lens li a:focus-visible{outline:2px solid var(--blue)}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px 6px 10px;margin:0 0 14px;background:var(--paper)}
+.back:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="desk"><div class="page">
+<a class="back" href="notes.html" aria-label="목차로 돌아가기" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← 목차</a>
 <p class="series">AI 시대 경제흐름</p>
 <h1>항공주 52주 최고, 비행기표도 싸질까?</h1>
 <p class="date">2026년 12월 15일 화요일</p>
