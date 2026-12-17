@@ -38,6 +38,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 .steps li{counter-increment:st;position:relative;padding-left:36px;line-height:1.5;color:var(--ink)}
 .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2a1d00;font:700 14px/24px sans-serif;text-align:center}
 .steps b{color:var(--gold)}
+.steps .tip{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
 .poseEx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .poseEx figure{margin:0;background:#ffffff10;border-radius:12px;padding:8px 4px 6px;text-align:center}
 .poseEx img{height:84px;display:block;margin:0 auto}
@@ -225,7 +226,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
       <li><b>현관문 앞이나 엘리베이터</b> 사진을 골라요.<br>아이가 없을 때 미리 찍어 두세요.</li>
       <li>산타 포즈 3가지 중 하나를 골라요.
         <div class="poseEx"><figure><img src="poses/place.webp" alt=""><figcaption>선물 두고 가기</figcaption></figure><figure><img src="poses/walk.webp" alt=""><figcaption>자루 메고 가기</figcaption></figure><figure><img src="poses/stand.webp" alt=""><figcaption>선물 안고 서기</figcaption></figure></div></li>
-      <li>산타를 <b>손가락으로 끌어</b> 자리를 잡고, 두 손가락으로 크기를 맞춰요.</li>
+      <li>산타를 <b>손가락으로 끌어</b> 자리를 잡고, 두 손가락으로 크기를 맞춰요.<br><span class="tip">산타는 <b>문 높이쯤으로 작게</b>, 장난감과 겹치지 않게 두면 진짜 같아요.</span></li>
       <li><b>CCTV</b>, <b>도어캠</b>, <b>폰 야간 촬영</b> 중 느낌을 골라요.</li>
       <li><b>사진 만들기</b>를 누르고, 사진을 길게 눌러 저장해요.</li>
     </ol>
@@ -489,8 +490,11 @@ const noise=document.createElement('canvas');noise.width=noise.height=256;
 {const n=noise.getContext('2d'),d=n.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}n.putImageData(d,0,0)}
 function santa(){
   const im=poses[pose];if(!im.complete||!im.naturalWidth)return null;
-  const key=pose+'|'+br;if(tinted[pose]&&tinted[pose].key===key)return tinted[pose].c;
-  const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const soft=look==='night'?.42:look==='door'?.55:.7;
+  const key=pose+'|'+br+'|'+soft;if(tinted[pose]&&tinted[pose].key===key)return tinted[pose].c;
+  const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');
+  const sm=document.createElement('canvas');sm.width=Math.round(c.width*soft);sm.height=Math.round(c.height*soft);const sx2=sm.getContext('2d');sx2.imageSmoothingQuality='high';sx2.drawImage(im,0,0,sm.width,sm.height);
+  x.imageSmoothingQuality='high';x.drawImage(sm,0,0,c.width,c.height);
   if(br!==1){const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){p[i]=Math.min(255,p[i]*br);p[i+1]=Math.min(255,p[i+1]*br);p[i+2]=Math.min(255,p[i+2]*br)}x.putImageData(d,0,0)}
   tinted[pose]={key,c};return c;
 }
@@ -498,8 +502,9 @@ function compose(ctx,W,H,final){
   ctx.save();ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(photo,0,0,W,H);
   const s=santa();
   if(s){const h=H*sz,w=h*s.width/s.height,fx=W*sx,fy=H*sy;
-    const g=ctx.createRadialGradient(fx,fy,0,fx,fy,w*.55);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');
+    const g=ctx.createRadialGradient(fx,fy,0,fx,fy,w*.55);g.addColorStop(0,'rgba(0,0,0,.62)');g.addColorStop(.5,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.save();ctx.translate(fx,fy);ctx.scale(1,.18);ctx.translate(-fx,-fy);ctx.fillStyle=g;ctx.beginPath();ctx.arc(fx,fy,w*.55,0,Math.PI*2);ctx.fill();ctx.restore();
+    const g2=ctx.createRadialGradient(fx,fy,0,fx,fy,w*.3);g2.addColorStop(0,'rgba(0,0,0,.5)');g2.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.translate(fx,fy);ctx.scale(1,.12);ctx.translate(-fx,-fy);ctx.fillStyle=g2;ctx.beginPath();ctx.arc(fx,fy,w*.3,0,Math.PI*2);ctx.fill();ctx.restore();
     ctx.save();ctx.translate(fx,fy-h);if(flip){ctx.scale(-1,1)}if(look==='night'){const o=w*.014;ctx.globalAlpha=.22;for(const d of [-2,-1,1,2])ctx.drawImage(s,-w/2+d*o,0,w,h);ctx.globalAlpha=.75}ctx.drawImage(s,-w/2,0,w,h);ctx.restore()}
   ctx.restore();
   const yr=new Date().getFullYear();
@@ -535,7 +540,7 @@ function size(){const m=1100,r=photo.naturalWidth/photo.naturalHeight;if(r>=1){s
 function draw(){if(!photo||raf)return;raf=requestAnimationFrame(()=>{raf=0;compose(cx,st.width,st.height)})}
 $('#photoIn').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{photo=im;size();st.style.display='block';$('#howTo').style.display='none';$('#ctl').classList.add('on');$('#pickBox').style.display='none';$('#cctvOut').style.display='none';$('#cctvTip').style.display='none';draw()};
+  im.onload=()=>{photo=im;size();{const t=document.createElement('canvas');t.width=t.height=48;const tx=t.getContext('2d');tx.drawImage(im,0,0,48,48);const d=tx.getImageData(0,0,48,48).data;let m=0;for(let i=0;i<d.length;i+=4)m+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;m/=(d.length/4)*255;br=Math.round(Math.min(1.05,Math.max(.5,.42+m*.75))*100)/100;$('#brIn').value=Math.round(br*100)}st.style.display='block';$('#howTo').style.display='none';$('#ctl').classList.add('on');$('#pickBox').style.display='none';$('#cctvOut').style.display='none';$('#cctvTip').style.display='none';draw()};
   im.src=u;e.target.value='';
 });
 const pts=new Map();let startD=0,startSz=sz,grab=null;
