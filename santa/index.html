@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>산타 할아버지 전화</title>
 <meta name="claude:search" content="산타 할아버지에게서 전화가 오는 것처럼 보이는 웹앱입니다. 부모가 몇 초 뒤 울리도록 맞춰 두고 폰을 아이에게 건네면 수신 화면과 벨소리가 나오고, 아이가 받으면 산타가 질문하고 아이의 대답을 기다리며 대화하듯 이어집니다. 통화가 끝나면 지킨 약속과 받고 싶은 선물을 적는 편지 화면이 나옵니다. 크리스마스 산타 콜, 가짜 전화 놀이와 비슷합니다.">
-<meta name="description" content="산타 할아버지에게서 전화가 와요. 아이가 받으면 산타가 올해 지킨 약속과 받고 싶은 선물을 물어보고, 북극으로 편지를 보낼 수 있어요. 산타 CCTV 사진도 만들 수 있어요.">
+<meta name="description" content="산타 할아버지에게서 전화가 와요. 아이가 받으면 산타가 올해 지킨 약속과 받고 싶은 선물을 물어보고, 북극으로 편지를 보낼 수 있어요. 산타가 우리 집에 다녀간 사진도 만들 수 있어요.">
 <meta property="og:title" content="산타 할아버지 전화 | 온트">
-<meta property="og:description" content="아이에게 산타 할아버지의 전화가 와요. 산타 CCTV 사진까지, 링크 하나로 끝.">
+<meta property="og:description" content="아이에게 산타 할아버지의 전화가 와요. 산타가 다녀간 사진까지, 링크 하나로 끝.">
 <meta property="og:image" content="https://ont-omega.vercel.app/santa/santa.jpg">
 <meta property="og:url" content="https://ont-omega.vercel.app/santa/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 
   <button class="go" id="go" type="button">준비 끝! 폰 건네주기</button>
   <p id="count" aria-live="polite"></p>
-  <button class="toCctv" id="toCctv" type="button">산타 CCTV 사진 만들기</button>
+  <button class="toCctv" id="toCctv" type="button">산타가 우리 집 다녀간 사진 만들기</button>
 </section>
 
 <style>
@@ -204,9 +204,9 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 #cctvTip{display:none;color:var(--gold);margin:0;text-align:center}
 .toCctv{width:100%;min-height:50px;border-radius:16px;background:#ffffff14;font-size:16px}
 </style>
-<section id="cctv" class="screen" aria-label="산타 CCTV 사진 만들기">
-  <h1>산타 CCTV 사진</h1>
-  <p class="lead">현관이나 엘리베이터 사진에 산타를 넣어<br>CCTV에 찍힌 것처럼 만들어요.</p>
+<section id="cctv" class="screen" aria-label="산타가 다녀간 증거 사진 만들기">
+  <h1>산타가 다녀간 증거 사진</h1>
+  <p class="lead">우리 집 현관 사진에 산타를 넣어,<br>진짜 다녀간 것처럼 만들어요.</p>
   <label class="pick" id="pickBox" for="photoIn"><span><b>사진 고르기</b>현관문 앞, 복도, 엘리베이터 사진<br>사진은 폰 밖으로 나가지 않아요</span></label>
   <input id="photoIn" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
   <canvas id="stage" aria-label="산타 위치 편집 화면"></canvas>
@@ -227,7 +227,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
     </div>
     <button type="button" id="makeBtn">사진 만들기</button>
   </div>
-  <img id="cctvOut" alt="산타가 찍힌 CCTV 사진">
+  <img id="cctvOut" alt="산타가 다녀간 증거 사진">
   <p id="cctvTip">사진을 길게 눌러 저장하세요</p>
   <button class="again" id="backCall" type="button">산타 전화로 돌아가기</button>
 </section>
