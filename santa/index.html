@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>산타 할아버지 전화</title>
+<meta name="claude:search" content="산타 할아버지에게서 전화가 오는 것처럼 보이는 웹앱입니다. 부모가 몇 초 뒤 울리도록 맞춰 두고 폰을 아이에게 건네면 수신 화면과 벨소리가 나오고, 아이가 받으면 산타가 질문하고 아이의 대답을 기다리며 대화하듯 이어집니다. 통화가 끝나면 지킨 약속과 받고 싶은 선물을 적는 편지 화면이 나옵니다. 크리스마스 산타 콜, 가짜 전화 놀이와 비슷합니다.">
+<meta name="description" content="산타 할아버지에게서 전화가 와요. 아이가 받으면 산타가 올해 지킨 약속과 받고 싶은 선물을 물어보고, 북극으로 편지를 보낼 수 있어요.">
+<meta property="og:title" content="산타 할아버지 전화 | 온트">
+<meta property="og:description" content="아이에게 산타 할아버지의 전화가 와요. 링크 하나로 끝.">
+<meta property="og:image" content="https://ont-omega.vercel.app/santa/santa.jpg">
+<meta property="og:url" content="https://ont-omega.vercel.app/santa/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e2a22;--deep:#081b16;--ink:#fbf7ef;--mute:#b9c9c1;--red:#d6333a;--green:#2fbf71;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.screen{display:none;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 28px);flex-direction:column;align-items:center;max-width:480px;margin:0 auto}
+.screen.on{display:flex}
+h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#setup{background:radial-gradient(120% 70% at 50% 0%,#174536 0%,var(--bg) 55%,var(--deep) 100%);gap:18px;text-align:center}
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 15%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 85% 60%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 80%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 55% 45%,#fff5 50%,transparent 51%);background-size:300px 300px;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:0 300px}}
+#setup h1{font-size:40px;margin-top:8px}
+#setup .lead{color:var(--mute);margin:0}
+.card{width:100%;background:#ffffff10;border:1px solid #ffffff1f;border-radius:20px;padding:18px;text-align:start}
+.card h2{font-size:20px;margin-bottom:10px}
+.delays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.delays button{min-height:48px;border-radius:14px;background:#ffffff14;font-size:17px}
+.delays button[aria-pressed=true]{background:var(--gold);color:#2a1d00;font-weight:700}
+.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.file label{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:#ffffff14;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file small,.note{color:var(--mute);font-size:13px}
+.go{width:100%;min-height:58px;border-radius:18px;background:var(--red);font-size:19px;font-weight:700;box-shadow:0 8px 24px #d6333a55}
+.script{font-size:14px;color:var(--mute);white-space:pre-line;margin:0}
+#count{font-size:15px;color:var(--gold);min-height:24px;margin:0}
+</style>
+<section id="setup" class="screen on" aria-label="엄마 준비 화면">
+  <div class="snow"></div>
+  <img class="face" src="santa.jpg" alt="" width="112" height="112">
+  <h1>산타 할아버지 전화</h1>
+  <p class="lead">시간을 고르고 폰을 아이에게 건네주세요.<br>잠시 뒤 북극에서 전화가 와요.</p>
+
+  <div class="card">
+    <h2>언제 울릴까요?</h2>
+    <div class="delays" id="delays">
+      <button type="button" data-s="5" aria-pressed="true">5초 뒤</button>
+      <button type="button" data-s="15" aria-pressed="false">15초 뒤</button>
+      <button type="button" data-s="30" aria-pressed="false">30초 뒤</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>엄마만 아는 비밀</h2>
+    <p class="script">산타가 질문하면 아이가 대답할 때까지 기다려요.
+아이가 다 말하면 화면 위쪽(이름·통화 시간)을 톡 누르세요. 다음 대사가 나와요.
+안 누르면 10초 뒤에 저절로 넘어가요.</p>
+  </div>
+
+  <div class="card">
+    <h2>산타 할아버지가 할 말</h2>
+    <p class="script" id="scriptText"></p>
+  </div>
+
+  <button class="go" id="go" type="button">준비 끝! 폰 건네주기</button>
+  <p id="count" aria-live="polite"></p>
+</section>
+
+<style>
+#ring{background:linear-gradient(180deg,#1c3f33 0%,#0b201a 60%,#06130f 100%)}
+.who{text-align:center;margin-top:7vh}
+.who .sub{color:var(--mute);font-size:16px;margin:0 0 2px}
+.who h2{font-size:42px}
+.who .place{color:var(--mute);margin:2px 0 0}
+.face{border-radius:50%;object-fit:cover;display:block;box-shadow:0 6px 24px #0006}
+.avatar{width:150px;height:150px;margin:6vh auto 0;border-radius:50%;background:#ffffff12;display:grid;place-items:center;position:relative}
+.avatar::before,.avatar::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #f2c14e66;animation:pulse 1.8s ease-out infinite}
+.avatar::after{animation-delay:.9s}
+@keyframes pulse{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.btns{width:100%;display:flex;justify-content:space-around;margin:9vh 0 5vh}
+.btns div{display:grid;justify-items:center;gap:8px;color:var(--mute);font-size:14px}
+.round{width:76px;height:76px;border-radius:50%;display:grid;place-items:center}
+.decline{background:var(--red)}
+.accept{background:var(--green);animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.round svg{width:34px;height:34px;fill:#fff}
+.decline svg{transform:rotate(135deg)}
+</style>
+<section id="ring" class="screen" aria-label="전화 수신 화면">
+  <div class="who">
+    <p class="sub">전화가 왔어요</p>
+    <h2>산타 할아버지</h2>
+    <p class="place">북극</p>
+    <div class="avatar"><img class="face" src="santa.jpg" alt="산타 할아버지" width="150" height="150"></div>
+  </div>
+    <div class="btns">
+    <div><button class="round decline" id="decline" type="button" aria-label="거절"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></button>거절</div>
+    <div><button class="round accept" id="accept" type="button" aria-label="받기"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></button>받기</div>
+  </div>
+</section>
+
+<style>
+#call{background:linear-gradient(180deg,#123328 0%,#06130f 100%);justify-content:space-between}
+#call .who{margin-top:5vh}
+#timer{font-variant-numeric:tabular-nums;color:var(--mute);margin-top:6px;font-size:18px}
+.wave{display:flex;gap:6px;justify-content:center;align-items:center;height:60px;margin-top:3vh}
+.wave i{width:6px;height:12px;border-radius:3px;background:var(--gold);opacity:.35}
+.wave.talk i{opacity:1;animation:bar .9s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}
+@keyframes bar{0%,100%{height:10px}50%{height:46px}}
+.callface{margin:4vh auto 0;border:3px solid #f2c14e88}
+#callTop{width:100%;cursor:default;user-select:none;-webkit-user-select:none}
+#caption.listen{color:var(--mute);font-size:18px}
+#caption{text-wrap:balance;min-height:120px;width:100%;margin-top:4vh;text-align:center;font-size:22px;line-height:1.45;font-family:Jua,sans-serif;padding:0 6px}
+.end{margin-bottom:5vh}
+</style>
+<section id="call" class="screen" aria-label="통화 화면">
+  <div class="who" id="callTop">
+    <h2>산타 할아버지</h2>
+    <div id="timer">00:00</div>
+    <img class="face callface" src="santa.jpg" alt="산타 할아버지" width="128" height="128">
+    <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="caption" aria-live="polite"></p>
+  </div>
+  <div class="end"><button class="round decline" id="hang" type="button" aria-label="끊기"><svg viewBox="0 0 24 24"><use href="#phone"/></svg></button></div>
+</section>
+
+<style>
+#letter{background:var(--bg);gap:16px}
+.paper{width:100%;background:#fbf7ef;color:#2b2420;border-radius:20px;padding:22px 20px;box-shadow:0 14px 40px #0008;position:relative}
+.paper::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-radius:20px 20px 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 18px,#fff 18px 36px)}
+.paper h2{font-size:28px;color:var(--red);margin:8px 0 4px}
+.paper p{margin:0 0 14px;color:#6b5f57}
+.paper h3{font-family:Jua,sans-serif;font-weight:400;font-size:19px;margin:14px 0 6px;color:#1d4a3a}
+.paper input{width:100%;font:16px "Gowun Dodum",sans-serif;border:0;border-bottom:2px dashed #d9cfc4;background:transparent;padding:10px 2px;color:#2b2420}
+.send{width:100%;min-height:56px;border-radius:18px;background:var(--green);font-size:18px;font-weight:700}
+.again{background:transparent;color:var(--mute);min-height:44px;text-decoration:underline}
+#sent{display:none;text-align:center;gap:14px;flex-direction:column;align-items:center;margin-top:10vh}
+#sent.on{display:flex}
+#sent h2{font-size:34px}
+#err{color:#ffb4b4;font-size:14px;margin:-6px 0 0;min-height:20px;text-align:center}
+#letterImg{width:100%;border-radius:14px;box-shadow:0 14px 40px #0008;display:none;-webkit-touch-callout:default;user-select:auto}
+#saveTip{display:none;color:var(--gold);font-size:15px;margin:0}
+.flyaway{animation:away 1.4s ease-in both}
+@keyframes away{0%{transform:none;opacity:1}100%{transform:translate(60vw,-80vh) rotate(25deg) scale(.3);opacity:0}}
+.fly{animation:fly 1.6s ease-in-out both}
+@keyframes fly{0%{transform:translateY(40px) scale(.8);opacity:0}60%{opacity:1}100%{transform:translateY(0) scale(1)}}
+</style>
+<section id="letter" class="screen" aria-label="산타에게 편지">
+  <form class="paper" id="form">
+    <h2>산타 할아버지께</h2>
+    <p>엄마 아빠랑 같이 적어 보세요.</p>
+    <h3>올해 내가 가장 많이 지킨 약속들</h3>
+    <input aria-label="지킨 약속 1"><input aria-label="지킨 약속 2"><input aria-label="지킨 약속 3">
+    <h3>받고 싶은 선물</h3>
+    <input aria-label="선물 1"><input aria-label="선물 2">
+  </form>
+  <p id="err" aria-live="polite"></p>
+  <button class="send" id="send" type="button">북극으로 보내기</button>
+  <button class="again" id="again1" type="button">처음으로</button>
+  <div id="sent">
+    <svg class="fly" width="110" height="110" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="34" width="84" height="56" rx="8" fill="#fbf7ef"/><path d="M18 40l42 30 42-30" fill="none" stroke="#d6333a" stroke-width="5"/><circle cx="60" cy="72" r="9" fill="#d6333a"/></svg>
+    <h2>북극으로 보냈어요!</h2>
+    <p class="note">산타 할아버지가 편지를 잘 받았대요.</p>
+    <img id="letterImg" alt="산타 할아버지께 쓴 편지">
+    <p id="saveTip">엄마 아빠는 편지 사진을 길게 눌러 저장하세요</p>
+    <button class="again" id="again2" type="button">처음으로</button>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="santa" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="58" fill="#f6e7d8" opacity=".12"/>
+      <path d="M26 56c6-30 62-38 72-6l-6 4c-10-18-46-16-58 6z" fill="#d6333a"/>
+      <path d="M96 50c10 2 14 10 10 18" stroke="#d6333a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <circle cx="104" cy="72" r="7" fill="#fff"/>
+      <rect x="24" y="52" width="70" height="12" rx="6" fill="#fff"/>
+      <ellipse cx="59" cy="72" rx="24" ry="20" fill="#f3c9a8"/>
+      <circle cx="51" cy="70" r="3" fill="#2b2420"/><circle cx="67" cy="70" r="3" fill="#2b2420"/>
+      <circle cx="44" cy="78" r="5" fill="#f08a80" opacity=".6"/><circle cx="74" cy="78" r="5" fill="#f08a80" opacity=".6"/>
+      <path d="M34 80c0 26 14 34 25 34s25-8 25-34c-6 6-14 8-25 8s-19-2-25-8z" fill="#fff"/>
+      <path d="M48 84c4-4 8-4 11 0 3-4 7-4 11 0-4 4-18 4-22 0z" fill="#fff" stroke="#e6e0d8"/>
+      <circle cx="59" cy="80" r="5" fill="#e8a088"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  </defs>
+</svg>
+
+<script>
+{
+const STEPS=[
+  {lines:["허허허, 안녕, 우리 꼬마 친구!","산타 할아버지란다. 그동안 잘 지냈니?"],ask:true},
+  {lines:["허허, 그랬구나! 목소리를 들으니 할아버지가 참 기쁘구나.","올해 엄마, 아빠랑 한 약속 중에 잘 지킨 게 있니?"],ask:true},
+  {lines:["우와, 대단한걸! 약속을 잘 지켰구나.","그것도 편지에 꼭 적어주렴.","그럼, 크리스마스에 받고 싶은 선물은 생각해 봤니?"],ask:true},
+  {lines:["그래그래. 할아버지 선물 목록을 보니까,","네 이름 옆에 받고 싶은 선물이 아직 안 적혀 있더구나.","엄마 아빠랑 같이, 지킨 약속이랑 받고 싶은 선물을 편지에 적어주렴.","그럼 우리 곧 만나자.","허허허, 메리 크리스마스!"],ask:false}
+];
+const WAIT=10000;
+const $=s=>document.querySelector(s);
+$('#scriptText').textContent=STEPS.map((s,i)=>s.lines.join(' ')+(s.ask?'\n  (아이 대답 기다림)':'')).join('\n');
+
+let delay=5,ctx=null,ringTimer=null,ringNodes=[],voiceURLs=['audio/1.mp3','audio/2.mp3','audio/3.mp3','audio/4b.mp3'],audio=null,tick=null,start=0,ended=false,step=0,waiting=false,autoT=null;
+
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
+
+$('#delays').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  delay=+b.dataset.s;
+  $('#delays').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+
+false&&$('#voice')?.addEventListener('change',e=>{
+  const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));if(!fs.length)return;
+  voiceURLs.forEach(u=>URL.revokeObjectURL(u));
+  voiceURLs=fs.map(f=>URL.createObjectURL(f));
+  $('#voiceName').textContent=fs.length+'개 파일 사용';
+});
+
+function ringPattern(){
+  if(!ctx)return;
+  const t0=ctx.currentTime;
+  for(let k=0;k<2;k++){
+    const t=t0+k*0.5;
+    [784,988].forEach((hz,i)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=hz;
+      g.gain.setValueAtTime(0,t+i*0.12);
+      g.gain.linearRampToValueAtTime(.25,t+i*0.12+.02);
+      g.gain.linearRampToValueAtTime(0,t+i*0.12+.22);
+      o.connect(g).connect(ctx.destination);
+      o.start(t+i*0.12);o.stop(t+i*0.12+.25);
+      ringNodes.push(o);
+    });
+  }
+  try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}
+}
+function startRing(){
+  show('ring');ringPattern();
+  ringTimer=setInterval(ringPattern,2400);
+}
+function stopRing(){
+  clearInterval(ringTimer);ringTimer=null;
+  ringNodes.forEach(o=>{try{o.stop()}catch(e){}});ringNodes=[];
+  try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
+}
+
+$('#go').addEventListener('click',async()=>{
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume()}catch(e){}
+  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+  let n=delay;
+  $('#go').disabled=true;
+  $('#count').textContent=n+'초 뒤에 전화가 와요';
+  const iv=setInterval(()=>{
+    n--;
+    if(n<=0){clearInterval(iv);$('#count').textContent='';$('#go').disabled=false;startRing()}
+    else $('#count').textContent=n+'초 뒤에 전화가 와요';
+  },1000);
+});
+
+$('#decline').addEventListener('click',()=>{
+  stopRing();
+  $('#count').textContent='산타 할아버지가 곧 다시 걸어요';
+  show('setup');
+  setTimeout(()=>{$('#count').textContent='';startRing()},5000);
+});
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+const cap=(t,listen)=>{const c=$('#caption');c.textContent=t;c.classList.toggle('listen',!!listen)};
+
+function finishCall(){
+  if(ended)return;ended=true;waiting=false;
+  clearInterval(tick);clearTimeout(autoT);
+  $('#wave').classList.remove('talk');
+  try{speechSynthesis.cancel()}catch(e){}
+  if(audio){audio=null;player.pause()}
+  cap('');
+  setTimeout(()=>show('letter'),500);
+}
+
+function afterStep(){
+  if(ended)return;
+  $('#wave').classList.remove('talk');
+  if(STEPS[step].ask){
+    waiting=true;
+    cap('산타 할아버지가 듣고 있어요…',true);
+    autoT=setTimeout(nextStep,WAIT);
+  }else setTimeout(finishCall,900);
+}
+function nextStep(){
+  if(ended||!waiting)return;
+  waiting=false;clearTimeout(autoT);
+  step++;
+  if(step>=STEPS.length){finishCall();return}
+  playStep();
+}
+
+function speakTTS(lines){
+  const ko=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang));
+  let i=0;
+  const next=()=>{
+    if(ended)return;
+    if(i>=lines.length){afterStep();return}
+    const u=new SpeechSynthesisUtterance(lines[i]);
+    u.lang='ko-KR';if(ko)u.voice=ko;u.pitch=.6;u.rate=.88;
+    u.onstart=()=>cap(lines[i]);
+    u.onend=()=>{i++;setTimeout(next,250)};
+    u.onerror=()=>{i++;next()};
+    speechSynthesis.speak(u);
+  };
+  next();
+}
+const player=new Audio();player.preload='auto';
+let curLines=[];
+player.addEventListener('timeupdate',()=>{
+  if(!audio||!player.duration)return;
+  cap(curLines[Math.min(curLines.length-1,Math.floor(player.currentTime/player.duration*curLines.length))]);
+});
+player.addEventListener('ended',()=>{if(!audio)return;audio=null;afterStep()});
+function playFile(url,lines){
+  curLines=lines;audio=player;
+  player.src=url;
+  cap(lines[0]);
+  player.play().catch(()=>{audio=null;speakTTS(lines)});
+}
+function playStep(){
+  const lines=STEPS[step].lines;
+  $('#wave').classList.add('talk');
+  if(voiceURLs[step])playFile(voiceURLs[step],lines);
+  else if(window.speechSynthesis)speakTTS(lines);
+  else{let i=0;const iv=setInterval(()=>{if(ended){clearInterval(iv);return}if(i>=lines.length){clearInterval(iv);afterStep();return}cap(lines[i++])},2200)}
+}
+
+$('#accept').addEventListener('click',()=>{
+  stopRing();ended=false;waiting=false;step=0;
+  show('call');
+  start=Date.now();$('#timer').textContent='00:00';
+  tick=setInterval(()=>{$('#timer').textContent=fmt(Math.floor((Date.now()-start)/1000))},500);
+  cap('');
+  playStep();
+});
+$('#callTop').addEventListener('click',nextStep);
+$('#hang').addEventListener('click',finishCall);
+
+const santaImg=new Image();santaImg.src='santa.jpg';
+function wrap(x,t,maxW){const out=[];let line='';for(const w of t.split(/\s+/)){const tryL=line?line+' '+w:w;if(x.measureText(tryL).width>maxW&&line){out.push(line);line=w}else line=tryL}if(line)out.push(line);return out.flatMap(l=>{if(x.measureText(l).width<=maxW)return[l];const r=[];let p='';for(const ch of l){if(x.measureText(p+ch).width>maxW&&p){r.push(p);p=ch}else p+=ch}if(p)r.push(p);return r})}
+async function drawLetter(promises,gifts,noPhoto){
+  const t=ms=>new Promise(r=>setTimeout(r,ms));
+  try{await Promise.race([Promise.all([document.fonts.load('60px Jua'),document.fonts.load('40px "Gowun Dodum"')]),t(2500)])}catch(e){}
+  if(!noPhoto&&!santaImg.complete){await Promise.race([new Promise(r=>{santaImg.onload=santaImg.onerror=r}),t(2500)])}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fbf7ef';x.fillRect(0,0,W,H);
+  for(let i=0;i<W;i+=72){x.fillStyle='#d6333a';x.fillRect(i,0,36,26);x.fillStyle='#fff';x.fillRect(i+36,0,36,26)}
+  x.fillStyle='#1d4a3a';x.fillRect(0,H-18,W,18);
+  if(!noPhoto&&santaImg.naturalWidth){x.save();x.beginPath();x.arc(W-170,190,105,0,Math.PI*2);x.clip();x.drawImage(santaImg,W-275,85,210,210);x.restore();x.lineWidth=8;x.strokeStyle='#d6333a';x.beginPath();x.arc(W-170,190,105,0,Math.PI*2);x.stroke()}
+  x.fillStyle='#d6333a';x.font='78px Jua, sans-serif';x.textBaseline='alphabetic';x.fillText('산타 할아버지께',80,175);
+  x.fillStyle='#8a7d73';x.font='34px "Gowun Dodum", sans-serif';x.fillText('북극으로 보내는 편지',84,232);
+  let y=360;
+  const section=(title,items,mark)=>{
+    x.fillStyle='#1d4a3a';x.font='52px Jua, sans-serif';x.fillText(title,80,y);y+=30;
+    x.font='44px "Gowun Dodum", sans-serif';
+    const list=items.length?items:['(아직 비어 있어요)'];
+    list.forEach(t=>{wrap(x,t,W-240).forEach((ln,j)=>{y+=72;x.fillStyle='#2b2420';x.fillText((j?'   ':mark+' ')+ln,90,y);x.strokeStyle='#e2d8cc';x.lineWidth=3;x.setLineDash([10,10]);x.beginPath();x.moveTo(84,y+20);x.lineTo(W-84,y+20);x.stroke();x.setLineDash([])})});
+    y+=110;
+  };
+  section('올해 내가 가장 많이 지킨 약속들',promises,'✓');
+  section('받고 싶은 선물',gifts,'★');
+  const d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  x.save();x.translate(W-230,H-230);x.rotate(-0.22);x.globalAlpha=.88;x.strokeStyle='#d6333a';x.fillStyle='#d6333a';
+  x.lineWidth=9;x.beginPath();x.arc(0,0,140,0,Math.PI*2);x.stroke();x.lineWidth=4;x.beginPath();x.arc(0,0,120,0,Math.PI*2);x.stroke();
+  x.textAlign='center';x.font='36px Jua, sans-serif';x.fillText('북극 우체국',0,-36);x.font='32px "Gowun Dodum", sans-serif';x.fillText(ds,0,12);x.font='40px Jua, sans-serif';x.fillText('접수 완료',0,64);x.restore();
+  x.fillStyle='#a89b90';x.font='30px "Gowun Dodum", sans-serif';x.textAlign='left';x.fillText('@hello.ont',84,H-60);
+  try{return c.toDataURL('image/jpeg',.9)}catch(e){return noPhoto?'':drawLetter(promises,gifts,true)}
+}
+$('#form').addEventListener('input',()=>{$('#err').textContent=''});
+$('#send').addEventListener('click',async()=>{
+  const vals=[...$('#form').querySelectorAll('input')].map(i=>i.value.trim());
+  const promises=vals.slice(0,3).filter(Boolean),gifts=vals.slice(3).filter(Boolean);
+  if(!promises.length&&!gifts.length){$('#err').textContent='한 줄 이상 적어 주세요';return}
+  $('#err').textContent='';
+  const form=$('#form');form.classList.add('flyaway');$('#send').style.display='none';$('#again1').style.display='none';
+  const url=await drawLetter(promises,gifts);
+  setTimeout(()=>{
+    form.style.display='none';form.classList.remove('flyaway');
+    $('#sent').classList.add('on');
+    setTimeout(()=>{const im=$('#letterImg');im.src=url;im.style.display='block';$('#saveTip').style.display='block'},1600);
+  },1300);
+});
+const reset=()=>{
+  $('#form').reset();$('#form').style.display='';$('#send').style.display='';$('#again1').style.display='';
+  $('#sent').classList.remove('on');$('#letterImg').style.display='none';$('#letterImg').removeAttribute('src');$('#saveTip').style.display='none';show('setup');
+};
+$('#again1').addEventListener('click',reset);
+$('#again2').addEventListener('click',reset);
+}
+</script>
+<script src="/ont-track.js" defer></script>
+</body>
+</html>
