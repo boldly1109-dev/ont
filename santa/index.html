@@ -34,6 +34,10 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 #setup h1{font-size:40px;margin-top:8px}
 #setup .lead{color:var(--mute);margin:0}
 .card{width:100%;background:#ffffff10;border:1px solid #ffffff1f;border-radius:20px;padding:18px;text-align:start}
+.steps{margin:0;padding:0;list-style:none;counter-reset:st;display:grid;gap:12px}
+.steps li{counter-increment:st;position:relative;padding-left:36px;line-height:1.5;color:var(--ink)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2a1d00;font:700 14px/24px sans-serif;text-align:center}
+.steps b{color:var(--gold)}
 .card h2{font-size:20px;margin-bottom:10px}
 .delays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .delays button{min-height:48px;border-radius:14px;background:#ffffff14;font-size:17px}
@@ -64,9 +68,11 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 
   <div class="card">
     <h2>엄마랑 아빠만 아는 비밀</h2>
-    <p class="script">산타가 질문하면 아이가 대답할 때까지 기다려요.
-아이가 다 말하면 화면 위쪽(이름·통화 시간)을 톡 누르세요. 다음 대사가 나와요.
-안 누르면 10초 뒤에 저절로 넘어가요.</p>
+    <ol class="steps">
+      <li>산타가 질문하면, <b>아이가 대답할 때까지</b> 기다려 줘요.</li>
+      <li>아이가 다 말하면 <b>산타 사진을 톡</b> 눌러 주세요.<br>다음 이야기가 이어져요.</li>
+      <li>깜빡해도 괜찮아요.<br><b>10초 뒤</b> 저절로 넘어가요.</li>
+    </ol>
   </div>
 
   <div class="card">
