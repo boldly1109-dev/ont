@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>산타 할아버지 전화</title>
 <meta name="claude:search" content="산타 할아버지에게서 전화가 오는 것처럼 보이는 웹앱입니다. 부모가 몇 초 뒤 울리도록 맞춰 두고 폰을 아이에게 건네면 수신 화면과 벨소리가 나오고, 아이가 받으면 산타가 질문하고 아이의 대답을 기다리며 대화하듯 이어집니다. 통화가 끝나면 지킨 약속과 받고 싶은 선물을 적는 편지 화면이 나옵니다. 크리스마스 산타 콜, 가짜 전화 놀이와 비슷합니다.">
-<meta name="description" content="산타 할아버지에게서 전화가 와요. 아이가 받으면 산타가 올해 지킨 약속과 받고 싶은 선물을 물어보고, 북극으로 편지를 보낼 수 있어요.">
+<meta name="description" content="산타 할아버지에게서 전화가 와요. 아이가 받으면 산타가 올해 지킨 약속과 받고 싶은 선물을 물어보고, 북극으로 편지를 보낼 수 있어요. 산타 CCTV 사진도 만들 수 있어요.">
 <meta property="og:title" content="산타 할아버지 전화 | 온트">
-<meta property="og:description" content="아이에게 산타 할아버지의 전화가 와요. 링크 하나로 끝.">
+<meta property="og:description" content="아이에게 산타 할아버지의 전화가 와요. 산타 CCTV 사진까지, 링크 하나로 끝.">
 <meta property="og:image" content="https://ont-omega.vercel.app/santa/santa.jpg">
 <meta property="og:url" content="https://ont-omega.vercel.app/santa/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,6 +75,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 
   <button class="go" id="go" type="button">준비 끝! 폰 건네주기</button>
   <p id="count" aria-live="polite"></p>
+  <button class="toCctv" id="toCctv" type="button">산타 CCTV 사진 만들기</button>
 </section>
 
 <style>
@@ -177,6 +178,58 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
     <p id="saveTip">엄마 아빠는 편지 사진을 길게 눌러 저장하세요</p>
     <button class="again" id="again2" type="button">처음으로</button>
   </div>
+</section>
+
+<style>
+#cctv{background:var(--bg);gap:14px}
+#cctv h1{font-size:30px;margin-top:4px;text-align:center}
+#cctv .lead{color:var(--mute);margin:0;text-align:center;font-size:15px}
+.pick{width:100%;min-height:120px;border:2px dashed #ffffff40;border-radius:20px;display:grid;place-items:center;text-align:center;color:var(--mute);cursor:pointer;padding:16px}
+.pick b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+#stage{width:100%;border-radius:14px;touch-action:none;display:none;background:#000}
+.ctl{width:100%;display:none;flex-direction:column;gap:12px}
+.ctl.on{display:flex}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.poses button{flex:1;min-height:76px;border-radius:14px;background:#ffffff12;border:2px solid transparent;display:grid;place-items:center;padding:4px}
+.poses button img{height:66px}
+.poses button[aria-pressed=true]{border-color:var(--gold);background:#ffffff22}
+.chips button{flex:1;min-height:44px;border-radius:12px;background:#ffffff14;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--gold);color:#2a1d00;font-weight:700}
+.sl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.sl span{width:44px;flex:none}
+.sl input{flex:1;accent-color:var(--gold)}
+.small{min-height:44px;border-radius:12px;background:#ffffff14;padding:0 14px;font-size:15px}
+#makeBtn{width:100%;min-height:56px;border-radius:18px;background:var(--red);font-size:18px;font-weight:700}
+#cctvOut{width:100%;border-radius:14px;display:none;-webkit-touch-callout:default}
+#cctvTip{display:none;color:var(--gold);margin:0;text-align:center}
+.toCctv{width:100%;min-height:50px;border-radius:16px;background:#ffffff14;font-size:16px}
+</style>
+<section id="cctv" class="screen" aria-label="산타 CCTV 사진 만들기">
+  <h1>산타 CCTV 사진</h1>
+  <p class="lead">현관이나 엘리베이터 사진에 산타를 넣어<br>CCTV에 찍힌 것처럼 만들어요.</p>
+  <label class="pick" id="pickBox" for="photoIn"><span><b>사진 고르기</b>현관문 앞, 복도, 엘리베이터 사진<br>사진은 폰 밖으로 나가지 않아요</span></label>
+  <input id="photoIn" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
+  <canvas id="stage" aria-label="산타 위치 편집 화면"></canvas>
+  <div class="ctl" id="ctl">
+    <p class="lead" style="font-size:14px">산타를 손가락으로 끌어 옮기고, 두 손가락으로 크기를 바꿔요</p>
+    <div class="row poses" id="poses">
+      <button type="button" data-p="place" aria-pressed="true" aria-label="선물 내려놓는 산타"><img src="poses/place.webp" alt=""></button>
+      <button type="button" data-p="walk" aria-pressed="false" aria-label="자루 메고 가는 산타"><img src="poses/walk.webp" alt=""></button>
+      <button type="button" data-p="stand" aria-pressed="false" aria-label="선물 안고 선 산타"><img src="poses/stand.webp" alt=""></button>
+    </div>
+    <div class="sl"><span>크기</span><input type="range" id="szIn" min="15" max="95" value="42"></div>
+    <div class="sl"><span>밝기</span><input type="range" id="brIn" min="40" max="130" value="85"></div>
+    <div class="row"><button type="button" class="small" id="flipBtn">좌우 뒤집기</button><button type="button" class="small" id="newPhoto">다른 사진</button></div>
+    <div class="row chips" id="looks">
+      <button type="button" data-l="cctv" aria-pressed="true">CCTV</button>
+      <button type="button" data-l="door" aria-pressed="false">도어캠</button>
+      <button type="button" data-l="none" aria-pressed="false">그냥 사진</button>
+    </div>
+    <button type="button" id="makeBtn">사진 만들기</button>
+  </div>
+  <img id="cctvOut" alt="산타가 찍힌 CCTV 사진">
+  <p id="cctvTip">사진을 길게 눌러 저장하세요</p>
+  <button class="again" id="backCall" type="button">산타 전화로 돌아가기</button>
 </section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -402,6 +455,80 @@ const reset=()=>{
 };
 $('#again1').addEventListener('click',reset);
 $('#again2').addEventListener('click',reset);
+
+{
+const st=$('#stage'),cx=st.getContext('2d');
+const poses={};['place','walk','stand'].forEach(k=>{const i=new Image();i.src='poses/'+k+'.webp';i.onload=()=>{tinted[k]=null;draw()};poses[k]=i});
+const tinted={};
+let photo=null,pose='place',look='cctv',flip=false,sx=.5,sy=.9,sz=.42,br=.85,raf=0;
+const noise=document.createElement('canvas');noise.width=noise.height=256;
+{const n=noise.getContext('2d'),d=n.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}n.putImageData(d,0,0)}
+function santa(){
+  const im=poses[pose];if(!im.complete||!im.naturalWidth)return null;
+  const key=pose+'|'+br;if(tinted[pose]&&tinted[pose].key===key)return tinted[pose].c;
+  const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+  if(br!==1){const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){p[i]=Math.min(255,p[i]*br);p[i+1]=Math.min(255,p[i+1]*br);p[i+2]=Math.min(255,p[i+2]*br)}x.putImageData(d,0,0)}
+  tinted[pose]={key,c};return c;
+}
+function compose(ctx,W,H,final){
+  ctx.save();ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(photo,0,0,W,H);
+  const s=santa();
+  if(s){const h=H*sz,w=h*s.width/s.height,fx=W*sx,fy=H*sy;
+    const g=ctx.createRadialGradient(fx,fy,0,fx,fy,w*.55);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.save();ctx.translate(fx,fy);ctx.scale(1,.18);ctx.translate(-fx,-fy);ctx.fillStyle=g;ctx.beginPath();ctx.arc(fx,fy,w*.55,0,Math.PI*2);ctx.fill();ctx.restore();
+    ctx.save();ctx.translate(fx,fy-h);if(flip){ctx.scale(-1,1)}ctx.drawImage(s,-w/2,0,w,h);ctx.restore()}
+  ctx.restore();
+  const yr=new Date().getFullYear();
+  const fs=Math.max(12,Math.round(W*.032));
+  if(look==='cctv'){
+    const d=ctx.getImageData(0,0,W,H),p=d.data;
+    for(let i=0;i<p.length;i+=4){let v=(p[i]*.3+p[i+1]*.59+p[i+2]*.11);v=(v-128)*1.25+118;p[i]=v;p[i+1]=v+4;p[i+2]=v}
+    ctx.putImageData(d,0,0);
+    ctx.save();ctx.globalAlpha=.16;ctx.globalCompositeOperation='overlay';ctx.fillStyle=ctx.createPattern(noise,'repeat');ctx.translate(Math.random()*256,Math.random()*256);ctx.fillRect(-256,-256,W+512,H+512);ctx.restore();
+    ctx.fillStyle='rgba(0,0,0,.18)';for(let y=0;y<H;y+=4)ctx.fillRect(0,y,W,1);
+    ctx.font=`600 ${fs}px ui-monospace,Menlo,monospace`;ctx.textBaseline='top';
+    const pad=fs*.8;ctx.fillStyle='#f2f2f2';ctx.shadowColor='#000';ctx.shadowBlur=4;
+    ctx.fillText('CAM 01 · 현관',pad,pad);ctx.fillText(`${yr}.12.25 AM 02:14:37`,pad,H-pad-fs);
+    ctx.fillStyle='#ff4d4d';ctx.textAlign='right';ctx.fillText('● REC',W-pad,pad);ctx.textAlign='left';ctx.shadowBlur=0;
+  }else if(look==='door'){
+    const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').drawImage(ctx.canvas,0,0);
+    const d=tmp.getContext('2d').getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const v=(p[i]+p[i+1]+p[i+2])/3;p[i]=(p[i]*.55+v*.45)*.9;p[i+1]=(p[i+1]*.55+v*.45)*.9;p[i+2]=(p[i+2]*.55+v*.45)*.95}tmp.getContext('2d').putImageData(d,0,0);
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    const r=Math.min(W,H)*.49,cx0=W/2,cy0=H/2;ctx.save();ctx.beginPath();ctx.arc(cx0,cy0,r,0,Math.PI*2);ctx.clip();
+    const k=1.12;ctx.drawImage(tmp,cx0-W*k/2,cy0-H*k/2,W*k,H*k);
+    const v=ctx.createRadialGradient(cx0,cy0,r*.55,cx0,cy0,r);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.7)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);ctx.restore();
+    ctx.font=`600 ${fs}px ui-monospace,Menlo,monospace`;ctx.textBaseline='bottom';ctx.textAlign='center';ctx.fillStyle='#eee';ctx.fillText(`현관 도어캠 · 12/25 02:14`,W/2,H-fs*.8);ctx.textAlign='left';
+  }
+}
+function size(){const m=1100,r=photo.naturalWidth/photo.naturalHeight;if(r>=1){st.width=m;st.height=Math.round(m/r)}else{st.height=m;st.width=Math.round(m*r)}}
+function draw(){if(!photo||raf)return;raf=requestAnimationFrame(()=>{raf=0;compose(cx,st.width,st.height)})}
+$('#photoIn').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{photo=im;size();st.style.display='block';$('#ctl').classList.add('on');$('#pickBox').style.display='none';$('#cctvOut').style.display='none';$('#cctvTip').style.display='none';draw()};
+  im.src=u;e.target.value='';
+});
+const pts=new Map();let startD=0,startSz=sz,grab=null;
+const pos=e=>{const r=st.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}};
+st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);pts.set(e.pointerId,pos(e));if(pts.size===1){const p=pos(e);grab={dx:sx-p.x,dy:sy-p.y}}else if(pts.size===2){const [a,b]=[...pts.values()];startD=Math.hypot(a.x-b.x,a.y-b.y);startSz=sz;grab=null}});
+st.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,pos(e));
+  if(pts.size===1&&grab){const p=pos(e);sx=Math.min(1,Math.max(0,p.x+grab.dx));sy=Math.min(1.1,Math.max(.15,p.y+grab.dy));draw()}
+  else if(pts.size===2&&startD){const [a,b]=[...pts.values()];sz=Math.min(.95,Math.max(.15,startSz*Math.hypot(a.x-b.x,a.y-b.y)/startD));$('#szIn').value=Math.round(sz*100);draw()}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size===1){const p=[...pts.values()][0];grab={dx:sx-p.x,dy:sy-p.y}}if(!pts.size)grab=null};
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+$('#szIn').addEventListener('input',e=>{sz=e.target.value/100;draw()});
+$('#brIn').addEventListener('input',e=>{br=e.target.value/100;draw()});
+$('#flipBtn').addEventListener('click',()=>{flip=!flip;draw()});
+$('#newPhoto').addEventListener('click',()=>$('#photoIn').click());
+$('#poses').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pose=b.dataset.p;$('#poses').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#looks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;look=b.dataset.l;$('#looks').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#makeBtn').addEventListener('click',()=>{
+  if(!photo)return;const W=photo.naturalWidth>1600?1600:photo.naturalWidth,H=Math.round(W*photo.naturalHeight/photo.naturalWidth);
+  const c=document.createElement('canvas');c.width=W;c.height=H;compose(c.getContext('2d'),W,H,true);
+  const o=$('#cctvOut');o.src=c.toDataURL('image/jpeg',.9);o.style.display='block';$('#cctvTip').style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#toCctv').addEventListener('click',()=>show('cctv'));
+$('#backCall').addEventListener('click',()=>show('setup'));
+}
 }
 </script>
 <script src="/ont-track.js" defer></script>
