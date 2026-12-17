@@ -199,6 +199,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .poses button{flex:1;min-height:76px;border-radius:14px;background:#ffffff12;border:2px solid transparent;display:grid;place-items:center;padding:4px}
 .poses button img{height:66px}
+.poses button small{display:block;font-size:13px;color:var(--ink);margin-top:4px;line-height:1.2}
 .poses button[aria-pressed=true]{border-color:var(--gold);background:#ffffff22}
 .chips button{flex:1;min-height:44px;border-radius:12px;background:#ffffff14;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--gold);color:#2a1d00;font-weight:700}
@@ -218,7 +219,8 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
     <h2>이렇게 만들어요</h2>
     <ol class="steps">
       <li><b>현관문 앞이나 엘리베이터</b> 사진을 골라요.<br>아이가 없을 때 미리 찍어 두세요.</li>
-      <li>산타 포즈를 고르고, <b>손가락으로 끌어</b> 자리를 잡아요.</li>
+      <li>산타 포즈 3가지 중 하나를 골라요.<br><b>선물 두고 가기 · 자루 메고 가기 · 선물 안고 서 있기</b></li>
+      <li>산타를 <b>손가락으로 끌어</b> 자리를 잡고, 두 손가락으로 크기를 맞춰요.</li>
       <li><b>CCTV</b>나 <b>도어캠</b> 중 느낌을 골라요.</li>
       <li><b>사진 만들기</b>를 누르고, 사진을 길게 눌러 저장해요.</li>
     </ol>
@@ -230,9 +232,9 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
   <div class="ctl" id="ctl">
     <p class="lead" style="font-size:14px">산타를 손가락으로 끌어 옮기고, 두 손가락으로 크기를 바꿔요</p>
     <div class="row poses" id="poses">
-      <button type="button" data-p="place" aria-pressed="true" aria-label="선물 내려놓는 산타"><img src="poses/place.webp" alt=""></button>
-      <button type="button" data-p="walk" aria-pressed="false" aria-label="자루 메고 가는 산타"><img src="poses/walk.webp" alt=""></button>
-      <button type="button" data-p="stand" aria-pressed="false" aria-label="선물 안고 선 산타"><img src="poses/stand.webp" alt=""></button>
+      <button type="button" data-p="place" aria-pressed="true" ><img src="poses/place.webp" alt=""><small>선물 두고 가기</small></button>
+      <button type="button" data-p="walk" aria-pressed="false" ><img src="poses/walk.webp" alt=""><small>자루 메고 가기</small></button>
+      <button type="button" data-p="stand" aria-pressed="false" ><img src="poses/stand.webp" alt=""><small>선물 안고 서 있기</small></button>
     </div>
     <div class="sl"><span>크기</span><input type="range" id="szIn" min="15" max="95" value="42"></div>
     <div class="sl"><span>밝기</span><input type="range" id="brIn" min="40" max="130" value="85"></div>
