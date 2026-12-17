@@ -226,7 +226,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
       <li>산타 포즈 3가지 중 하나를 골라요.
         <div class="poseEx"><figure><img src="poses/place.webp" alt=""><figcaption>선물 두고 가기</figcaption></figure><figure><img src="poses/walk.webp" alt=""><figcaption>자루 메고 가기</figcaption></figure><figure><img src="poses/stand.webp" alt=""><figcaption>선물 안고 서기</figcaption></figure></div></li>
       <li>산타를 <b>손가락으로 끌어</b> 자리를 잡고, 두 손가락으로 크기를 맞춰요.</li>
-      <li><b>CCTV</b>나 <b>도어캠</b> 중 느낌을 골라요.</li>
+      <li><b>CCTV</b>, <b>도어캠</b>, <b>폰 야간 촬영</b> 중 느낌을 골라요.</li>
       <li><b>사진 만들기</b>를 누르고, 사진을 길게 눌러 저장해요.</li>
     </ol>
     <p class="note" style="margin:12px 0 0">크리스마스 아침, "어젯밤 우리 집에 누가 왔었대!" 하고 보여 주세요.</p>
@@ -247,7 +247,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
     <div class="row chips" id="looks">
       <button type="button" data-l="cctv" aria-pressed="true">CCTV</button>
       <button type="button" data-l="door" aria-pressed="false">도어캠</button>
-      <button type="button" data-l="none" aria-pressed="false">그냥 사진</button>
+      <button type="button" data-l="night" aria-pressed="false">폰 야간 촬영</button>
     </div>
     <button type="button" id="makeBtn">사진 만들기</button>
   </div>
@@ -500,7 +500,7 @@ function compose(ctx,W,H,final){
   if(s){const h=H*sz,w=h*s.width/s.height,fx=W*sx,fy=H*sy;
     const g=ctx.createRadialGradient(fx,fy,0,fx,fy,w*.55);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.save();ctx.translate(fx,fy);ctx.scale(1,.18);ctx.translate(-fx,-fy);ctx.fillStyle=g;ctx.beginPath();ctx.arc(fx,fy,w*.55,0,Math.PI*2);ctx.fill();ctx.restore();
-    ctx.save();ctx.translate(fx,fy-h);if(flip){ctx.scale(-1,1)}ctx.drawImage(s,-w/2,0,w,h);ctx.restore()}
+    ctx.save();ctx.translate(fx,fy-h);if(flip){ctx.scale(-1,1)}if(look==='night'){const o=w*.014;ctx.globalAlpha=.22;for(const d of [-2,-1,1,2])ctx.drawImage(s,-w/2+d*o,0,w,h);ctx.globalAlpha=.75}ctx.drawImage(s,-w/2,0,w,h);ctx.restore()}
   ctx.restore();
   const yr=new Date().getFullYear();
   const fs=Math.max(12,Math.round(W*.032));
@@ -514,6 +514,13 @@ function compose(ctx,W,H,final){
     const pad=fs*.8;ctx.fillStyle='#f2f2f2';ctx.shadowColor='#000';ctx.shadowBlur=4;
     ctx.fillText('CAM 01 · 현관',pad,pad);ctx.fillText(`${yr}.12.25 AM 02:14:37`,pad,H-pad-fs);
     ctx.fillStyle='#ff4d4d';ctx.textAlign='right';ctx.fillText('● REC',W-pad,pad);ctx.textAlign='left';ctx.shadowBlur=0;
+  }else if(look==='night'){
+    const d=ctx.getImageData(0,0,W,H),q=d.data;
+    for(let i=0;i<q.length;i+=4){const n=(Math.random()-.5)*46,c=(Math.random()-.5)*14;
+      let r=q[i]/255,g=q[i+1]/255,bb=q[i+2]/255;r=Math.pow(r,1.5)*.78;g=Math.pow(g,1.5)*.66;bb=Math.pow(bb,1.5)*.46;
+      q[i]=r*255+18+n+c;q[i+1]=g*255+12+n;q[i+2]=bb*255+8+n-c}
+    ctx.putImageData(d,0,0);
+    const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   }else if(look==='door'){
     const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').drawImage(ctx.canvas,0,0);
     const d=tmp.getContext('2d').getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const v=(p[i]+p[i+1]+p[i+2])/3;p[i]=(p[i]*.55+v*.45)*.9;p[i+1]=(p[i+1]*.55+v*.45)*.9;p[i+2]=(p[i+2]*.55+v*.45)*.95}tmp.getContext('2d').putImageData(d,0,0);
