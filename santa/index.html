@@ -42,7 +42,8 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 .file label{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:#ffffff14;cursor:pointer}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .file small,.note{color:var(--mute);font-size:13px}
-.go{width:100%;min-height:58px;border-radius:18px;background:var(--red);font-size:19px;font-weight:700;box-shadow:0 8px 24px #d6333a55}
+.go1{display:block;font-size:21px;line-height:1.2}.go2{display:block;font-size:15px;font-weight:400;opacity:.92;margin-top:3px}
+.go{width:100%;padding:12px 16px;min-height:58px;border-radius:18px;background:var(--red);font-size:19px;font-weight:700;box-shadow:0 8px 24px #d6333a55}
 .script{font-size:14px;color:var(--mute);white-space:pre-line;margin:0}
 #count{font-size:15px;color:var(--gold);min-height:24px;margin:0}
 </style>
@@ -73,7 +74,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
     <p class="script" id="scriptText"></p>
   </div>
 
-  <button class="go" id="go" type="button">준비 끝! 폰 건네주기</button>
+  <button class="go" id="go" type="button"><span class="go1">준비 끝!</span><span class="go2">이제 산타 할아버지랑 통화해 볼까요?</span></button>
   <p id="count" aria-live="polite"></p>
   <button class="toCctv" id="toCctv" type="button">산타가 우리 집 다녀간 사진 만들기</button>
 </section>
