@@ -214,6 +214,16 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 <section id="cctv" class="screen" aria-label="산타가 다녀간 증거 사진 만들기">
   <h1>산타가 다녀간 증거 사진</h1>
   <p class="lead">우리 집 현관 사진에 산타를 넣어,<br>진짜 다녀간 것처럼 만들어요.</p>
+  <div class="card" id="howTo">
+    <h2>이렇게 만들어요</h2>
+    <ol class="steps">
+      <li><b>현관문 앞이나 엘리베이터</b> 사진을 골라요.<br>아이가 없을 때 미리 찍어 두세요.</li>
+      <li>산타 포즈를 고르고, <b>손가락으로 끌어</b> 자리를 잡아요.</li>
+      <li><b>CCTV</b>나 <b>도어캠</b> 중 느낌을 골라요.</li>
+      <li><b>사진 만들기</b>를 누르고, 사진을 길게 눌러 저장해요.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">크리스마스 아침, "어젯밤 우리 집에 누가 왔었대!" 하고 보여 주세요.</p>
+  </div>
   <label class="pick" id="pickBox" for="photoIn"><span><b>사진 고르기</b>현관문 앞, 복도, 엘리베이터 사진<br>사진은 폰 밖으로 나가지 않아요</span></label>
   <input id="photoIn" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
   <canvas id="stage" aria-label="산타 위치 편집 화면"></canvas>
@@ -511,7 +521,7 @@ function size(){const m=1100,r=photo.naturalWidth/photo.naturalHeight;if(r>=1){s
 function draw(){if(!photo||raf)return;raf=requestAnimationFrame(()=>{raf=0;compose(cx,st.width,st.height)})}
 $('#photoIn').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{photo=im;size();st.style.display='block';$('#ctl').classList.add('on');$('#pickBox').style.display='none';$('#cctvOut').style.display='none';$('#cctvTip').style.display='none';draw()};
+  im.onload=()=>{photo=im;size();st.style.display='block';$('#howTo').style.display='none';$('#ctl').classList.add('on');$('#pickBox').style.display='none';$('#cctvOut').style.display='none';$('#cctvTip').style.display='none';draw()};
   im.src=u;e.target.value='';
 });
 const pts=new Map();let startD=0,startSz=sz,grab=null;
