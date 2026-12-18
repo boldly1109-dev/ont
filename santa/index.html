@@ -87,7 +87,7 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 
   <button class="go" id="go" type="button"><span class="go1">준비 끝!</span><span class="go2">이제 산타 할아버지랑 통화해 볼까요?</span></button>
   <p id="count" aria-live="polite"></p>
-  <button class="toCctv" id="toCctv" type="button">산타가 우리 집 다녀간 사진 만들기</button>
+  <button class="toCctv" id="toCctv" type="button"><span class="cctvTitle">산타가 우리 집 다녀간 사진 만들기</span><span class="cctvHint">몰래 찍힌 듯한 산타의 방문 사진 🎅</span></button>
 </section>
 
 <style>
@@ -215,7 +215,8 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
 #makeBtn{width:100%;min-height:56px;border-radius:18px;background:var(--red);font-size:18px;font-weight:700}
 #cctvOut{width:100%;border-radius:14px;display:none;-webkit-touch-callout:default}
 #cctvTip{display:none;color:var(--gold);margin:0;text-align:center}
-.toCctv{width:100%;min-height:50px;border-radius:16px;background:#ffffff14;font-size:16px}
+.toCctv{width:100%;min-height:50px;border-radius:16px;background:#ffffff14;font-size:16px;padding:12px 16px}
+.toCctv .cctvTitle{display:block;line-height:1.4}.toCctv .cctvHint{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--mute);line-height:1.4}
 </style>
 <section id="cctv" class="screen" aria-label="산타가 다녀간 증거 사진 만들기">
   <h1>산타가 다녀간 증거 사진</h1>
