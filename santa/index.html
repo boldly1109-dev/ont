@@ -19,6 +19,12 @@ html,body{height:100%}
 body{margin:0;background:var(--deep);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ontFooter{width:100%;margin-top:6px;padding:18px 0 0;border-top:1px solid #ffffff24;text-align:center}
+.ontCredit{margin:0 0 10px;color:var(--mute);font-size:13px;line-height:1.5}
+.ontLinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ontLinks a{flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff0b;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.4}
+.ontLinks .ontInstagram{color:var(--gold);border-color:#f2c14e59}
+.ontLinks a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .screen{display:none;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 28px);flex-direction:column;align-items:center;max-width:480px;margin:0 auto}
 .screen.on{display:flex}
 h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
@@ -88,6 +94,13 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
   <button class="go" id="go" type="button"><span class="go1">준비 끝!</span><span class="go2">이제 산타 할아버지랑 통화해 볼까요?</span></button>
   <p id="count" aria-live="polite"></p>
   <button class="toCctv" id="toCctv" type="button"><span class="cctvTitle">산타가 우리 집 다녀간 사진 만들기</span><span class="cctvHint">몰래 찍힌 듯한 산타의 방문 사진 🎅</span></button>
+  <footer class="ontFooter">
+    <p class="ontCredit">온트가 만든 작은 크리스마스 선물 ✦</p>
+    <nav class="ontLinks" aria-label="온트 더 알아보기">
+      <a class="ontInstagram" href="https://instagram.com/hello.ont" target="_blank" rel="noopener noreferrer">인스타그램 @hello.ont</a>
+      <a href="https://ont-omega.vercel.app/" target="_blank" rel="noopener noreferrer">온트 홈페이지 ↗</a>
+    </nav>
+  </footer>
 </section>
 
 <style>
@@ -256,6 +269,13 @@ h1,h2{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;m
   <img id="cctvOut" alt="산타가 다녀간 증거 사진">
   <p id="cctvTip">사진을 길게 눌러 저장하세요</p>
   <button class="again" id="backCall" type="button">산타 전화로 돌아가기</button>
+  <footer class="ontFooter">
+    <p class="ontCredit">온트가 만든 작은 크리스마스 선물 ✦</p>
+    <nav class="ontLinks" aria-label="온트 더 알아보기">
+      <a class="ontInstagram" href="https://instagram.com/hello.ont" target="_blank" rel="noopener noreferrer">인스타그램 @hello.ont</a>
+      <a href="https://ont-omega.vercel.app/" target="_blank" rel="noopener noreferrer">온트 홈페이지 ↗</a>
+    </nav>
+  </footer>
 </section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
