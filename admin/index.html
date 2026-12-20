@@ -231,7 +231,7 @@
     var k = load(KEY_NAME); if (k) fetchData(k);
   });
   $('refresh').onclick = function(e){ e.preventDefault(); var k=load(KEY_NAME); if(k) fetchData(k); };
-  $('logout').onclick = function(e){ e.preventDefault(); store(KEY_NAME,null); store('ont_admin',null); showGate(''); };
+  $('logout').onclick = function(e){ e.preventDefault(); store(KEY_NAME,null); showGate(''); // 로그아웃해도 이 기기는 계속 집계에서 빠져요 };
 
   var saved = load(KEY_NAME);
   if (saved) fetchData(saved); else showGate('');
