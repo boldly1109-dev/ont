@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="오늘부터 빚 증명서 5,000원에 한 장으로… 돌아가신 가족 자동납부도 한 번에 찾을까?">
+<meta property="og:description" content="온트 · AI 시대 돈의 흐름을 읽기">
+<title>오늘부터 빚 증명서 5,000원에 한 장으로… 돌아가신 가족 자동납부도 한 번에 찾을까? · 12/21 AI 시대 경제흐름</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday — a study notebook
+   IDEA a spiral notebook page with ruled lines, red margin, highlighter, sticky notes and tape
+   PICTURE the notebook page itself; country-by-country news as a ruled list, this week's calendar as dated lines
+   COLOUR paper cream-white, blue ruled lines, red margin, yellow highlighter, pencil ink
+   TYPE Nanum Pen Script for headings, Gaegu for body
+   LAYOUT one page column up to 820px on a desk background; stacks naturally on phone */
+:root{color-scheme:light dark;--desk:light-dark(#d9cbb3,#1b1a17);--paper:light-dark(#fffdf6,#26251f);--rule:light-dark(#c9dbef,#3a4150);--margin:light-dark(#ef9a9a,#a35252);--ink:light-dark(#2a2f45,#e9e6dc);--soft:light-dark(#5a6078,#b5b1a4);--hl:light-dark(#fff27a,#7a6b14);--pink:light-dark(#ffd1dc,#6b3242);--mint:light-dark(#c9f2dc,#24533b);--blue:light-dark(#2f5bd3,#8fb0ff);--red:light-dark(#d23a3a,#ff8a8a);--note:light-dark(#fff3a8,#5b5320);--tape:light-dark(rgba(200,220,240,.7),rgba(120,140,170,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--desk);color:var(--ink);font:18px/36px "Gowun Dodum","Apple SD Gothic Neo",sans-serif;overflow-x:clip;margin:0;word-break:keep-all}
+.desk{padding-block:clamp(16px,4vw,48px);padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
+.page{max-width:820px;margin:0 auto;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 63px,var(--margin) 63px,var(--margin) 65px,transparent 65px),repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);background-position:0 4px;border-radius:4px 10px 10px 4px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.18);padding:40px 36px 48px 92px;position:relative}
+.page::before{content:"";position:absolute;left:18px;top:24px;bottom:24px;width:22px;background:radial-gradient(circle at 11px 11px,var(--desk) 7px,transparent 8px) 0 0/22px 64px repeat-y}
+h1{font:400 60px/72px "Nanum Pen Script",cursive;margin:0;color:var(--ink)}
+h2{font:400 44px/72px "Nanum Pen Script",cursive;margin:48px 0 4px;color:var(--blue);border-bottom:2px solid var(--blue)}
+h2 .no{display:inline-block;width:42px;height:42px;line-height:42px;text-align:center;border:2px solid currentColor;border-radius:50%;font-size:30px;margin-right:10px;transform:rotate(-6deg);vertical-align:4px}
+p{margin:0 0 20px}
+.date{color:var(--soft);margin:0 0 12px;font-size:16px}
+.lead{font-size:20px;font-weight:700;margin:12px 0 20px}
+.hl{background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 88%,transparent 88%);padding:0 2px}
+.pk{background:linear-gradient(transparent 45%,var(--pink) 45%,var(--pink) 88%,transparent 88%);padding:0 2px}
+.red{color:var(--red);font-weight:700}
+.up{color:var(--red)}.dn{color:var(--blue)}
+ul,ol{margin:0 0 20px;padding-left:26px}
+li{margin:0 0 6px;line-height:30px}
+b{font-weight:700}
+.q{font:400 32px/40px "Nanum Pen Script",cursive;color:var(--red);margin:12px 0 4px}
+.q::before{content:"Q. "}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin:8px 0 24px}
+.card{background:var(--paper);border:2px solid var(--rule);border-radius:10px;padding:10px 14px;line-height:28px}
+.card .k{font-size:15px;color:var(--soft)}
+.card .vv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:22px;font-weight:700}
+.card .ch{font-size:17px;white-space:nowrap}
+.card .why{font-size:15px;color:var(--soft);line-height:24px}
+.sticky{background:var(--note);padding:16px 20px;margin:16px 0 24px;transform:rotate(-.5deg);box-shadow:0 4px 10px rgba(0,0,0,.12);position:relative;line-height:30px}
+.sticky::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:var(--tape);transform:rotate(3deg)}
+.sticky.mint{background:var(--mint);transform:rotate(.4deg)}
+.sticky.pink{background:var(--pink);transform:rotate(-.3deg)}
+.formula{font:400 36px/72px "Nanum Pen Script",cursive;text-align:center;margin:0 0 12px}
+.formula span{border-bottom:3px solid var(--red);padding:0 6px}
+.bars{margin:0 0 16px}
+.bar{display:grid;grid-template-columns:28px minmax(0,8em) minmax(0,1fr) 3.4em;align-items:center;gap:10px;height:36px}
+.bar .r{font-weight:700;color:var(--soft);text-align:right}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{height:18px;position:relative}
+.bar .fill{height:100%;background:var(--hl);border:2px solid var(--ink);border-radius:3px 9px 4px 8px/8px 3px 9px 4px}
+.bar.us .fill{background:var(--hl)}.bar.tw .fill{background:var(--mint)}.bar.sa .fill{background:var(--pink)}.bar.kr .fill{background:repeating-linear-gradient(45deg,var(--paper) 0 4px,var(--ink) 4px 5px)}
+.bar .v{white-space:nowrap;font-weight:700;text-align:right}
+.gap{height:36px;color:var(--soft);text-align:center;letter-spacing:6px}
+.legend{color:var(--soft);font-size:15px;margin:0 0 20px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin:0 0 24px}
+.opt .sticky{margin:8px 0 0}
+blockquote{margin:0 0 24px;padding:8px 16px;border-left:4px solid var(--margin);background:color-mix(in srgb,var(--paper) 85%,var(--rule));line-height:30px;border-radius:0 8px 8px 0}
+.todo{list-style:none;padding-left:4px}
+.todo li::before{content:"☐ ";color:var(--red);font-weight:700}
+.src{font-size:17px;line-height:28px;color:var(--soft)}
+.src a{color:var(--blue)}
+.foot{font:400 30px/32px "Nanum Pen Script",cursive;text-align:right;color:var(--soft);margin:0}
+@media(max-width:600px){body{font-size:17px}.page{padding:28px 16px 40px 44px;background-image:linear-gradient(90deg,transparent 33px,var(--margin) 33px,var(--margin) 35px,transparent 35px),repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px)}.page::before{left:6px;width:18px;background-size:18px 64px}h1{font-size:46px;line-height:56px}h2{font-size:36px;line-height:56px}.q{font-size:28px}.bar{grid-template-columns:22px minmax(0,6.2em) minmax(0,1fr) 2.8em;gap:6px;font-size:15px}.ind{grid-template-columns:1fr 1fr;gap:8px}.card{padding:8px 10px}.card .vv{font-size:18px;flex-wrap:wrap}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 20px;font-size:17px;line-height:28px}
+.chain span{border:2px solid var(--ink);border-radius:4px 10px 6px 9px/9px 4px 10px 6px;padding:2px 10px;background:var(--paper)}
+.chain i{font-style:normal;color:var(--red);font-weight:700}
+.next{font-size:17px;color:var(--soft);margin:24px 0 8px}
+.next a{color:var(--blue)}
+</style>
+<style>
+.mini{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:16px;line-height:28px}
+.mini th,.mini td{border-bottom:1px solid var(--rule);padding:1px 6px;text-align:left}
+.mini th{color:var(--soft);font-weight:400;font-size:14px}
+.mini td.n{text-align:right;white-space:nowrap;font-weight:700}
+.pv{font-size:15px;line-height:24px;background:var(--pink);padding:8px 12px;border-radius:8px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chips button{font:inherit;font-size:15px;line-height:20px;min-height:36px;padding:6px 14px;border:2px solid var(--ink);border-radius:18px 14px 18px 12px/12px 18px 14px 18px;background:var(--paper);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--hl)}
+.cn .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 14px;scrollbar-width:none;outline:none}
+.cn .rail::-webkit-scrollbar{display:none}
+.cn .rail:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.s{flex:0 0 min(88%,470px);scroll-snap-align:center;aspect-ratio:4/5;border:2px solid var(--ink);border-radius:8px 16px 10px 14px/14px 8px 16px 10px;padding:20px 22px 16px;display:flex;flex-direction:column;background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--rule) 55%,transparent) 29px 30px);line-height:30px;font-size:16px;position:relative;box-shadow:3px 4px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.s.c-note{background-color:var(--note)}.s.c-mint{background-color:var(--mint)}.s.c-pink{background-color:var(--pink)}
+.s .lab{font-size:14px;color:var(--soft);line-height:22px;margin:0 0 6px;padding-right:3.5em}
+.s .lab .no{display:inline-block;width:24px;height:24px;line-height:20px;text-align:center;border:2px solid var(--blue);color:var(--blue);border-radius:50%;font-size:13px;margin-right:6px;transform:rotate(-6deg)}
+.s .pg{position:absolute;top:18px;right:18px;font-size:13px;color:var(--soft);line-height:20px}
+.s h3{font:400 38px/42px "Nanum Pen Script",cursive;margin:0 0 12px;color:var(--ink)}
+.s p{margin:0 0 10px}
+.s ul,.s ol{margin:0 0 10px;padding-left:22px}
+.s li{line-height:28px;margin:0 0 6px}
+.s .q{font-size:30px;line-height:36px;margin:2px 0 10px}
+.s .sm{font-size:15px;line-height:24px}
+.s .ft{margin-top:auto;margin-bottom:0;padding-top:8px;font-size:13px;color:var(--soft);line-height:20px}
+.s a{color:var(--blue)}
+.s .home{font-size:15px;line-height:24px;background:color-mix(in srgb,var(--hl) 55%,transparent);padding:4px 10px;border-radius:6px;margin:-4px 0 12px}
+.s .home::before{content:"→ "}
+.s .tip{background:var(--paper);border:2px dashed var(--ink);border-radius:8px;padding:8px 12px;font-size:15px;line-height:25px;margin-top:auto}
+.s.cover h3{font-size:50px;line-height:54px;margin-top:auto}
+.s.cover .lead{font-size:18px;font-weight:700;line-height:30px}
+.s.end .src{font-size:13px;line-height:21px;color:var(--soft)}
+.kv{display:grid;gap:8px;margin:0 0 10px}
+.kv div{display:grid;border-bottom:1px solid var(--rule);padding:0 0 6px}
+.kv .k{font-size:13px;color:var(--soft);line-height:18px}
+.kv b{font-size:20px;line-height:28px}
+.kv i{font-style:normal;font-size:16px;margin-left:4px}
+.kv small{font-size:13px;color:var(--soft);line-height:18px}
+.kv.two b{font-size:24px;line-height:34px}
+.cal{list-style:none;padding-left:0!important}
+.cal li{font-size:15px;line-height:24px;margin:0 0 10px}
+.cal li b{display:block;color:var(--red)}
+.cn .nav{display:flex;justify-content:center;align-items:center;gap:16px;margin:4px 0}
+.cn .nav button,.all button{font:inherit;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.cn .nav button{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+.cnt{font:400 26px/30px "Nanum Pen Script",cursive;min-width:4.5em;text-align:center}
+.all{text-align:center;margin:6px 0 0}
+.all button{font-size:15px;line-height:20px;min-height:44px;padding:8px 18px;border-radius:22px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cn.grid .rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));overflow:visible;scroll-snap-type:none}
+.cn.grid .s{aspect-ratio:auto}
+.cn.grid .nav{display:none}
+@media(max-width:600px){.s{flex-basis:92%;padding:16px 16px 12px}.s h3{font-size:32px;line-height:36px}.s.cover h3{font-size:40px;line-height:44px}.s .q{font-size:26px;line-height:32px}.s li,.s p{font-size:15px;line-height:26px}.mini{font-size:14px;line-height:24px}.mini th,.mini td{padding:1px 3px}}
+@media(prefers-reduced-motion:reduce){.cn .rail{scroll-behavior:auto}}
+.lens{list-style:none;padding-left:0!important;margin:0 0 10px}
+.lens li{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;border-bottom:1px solid var(--rule);padding:4px 0;margin:0;color:var(--soft);font-size:15px}
+.lens li b{font:400 26px/30px "Nanum Pen Script",cursive;min-width:2.2em}
+.lens li i{font-style:normal;font-size:13px;margin-left:auto}
+.lens li.on{color:var(--ink)}
+.lens li.on b{background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 88%,transparent 88%)}
+.lens li.on i{color:var(--red);font-weight:700}
+.mini.focus td{vertical-align:top;line-height:22px;font-size:14px;padding-block:4px}
+.mini.focus td:nth-child(2){font-weight:700;width:9.5em}.mini.focus .biz{display:block;font-weight:400;font-size:12px;line-height:17px;color:var(--soft);margin:0;white-space:normal}
+.mini.focus small{color:var(--soft);font-size:12px;margin-left:4px;white-space:nowrap}
+.s .who{font-size:14px;line-height:22px;background:var(--paper);border-left:4px solid var(--blue);padding:6px 10px;border-radius:0 6px 6px 0}
+@media(max-width:600px){.mini.focus td:nth-child(2){white-space:normal}}
+/* 공책 정리형 overrides */
+.page{background-image:none;padding:36px clamp(16px,5vw,48px) 40px;border-radius:16px;max-width:880px}
+.page::before{display:none}
+body{line-height:1.7}
+.series{font-size:14px;color:var(--soft);margin:0 0 2px;letter-spacing:.02em}
+h1{font-size:52px;line-height:1.1;margin:0 0 6px}
+.date{font-size:14px;margin:0 0 14px}
+.pv{background:var(--mint)}
+.chips button{border-width:1.5px;border-radius:20px}
+.s{border:1.5px solid var(--ink);border-radius:14px;background-image:none;box-shadow:none;line-height:1.7;padding:22px 22px 16px}
+.s h3{font-size:36px;line-height:1.1}
+.s li{line-height:1.65}
+.s .tip{border:0;background:var(--mint);border-radius:8px;transform:none}
+.s.c-mint .tip{background:var(--paper)}
+.s .home{background:var(--mint);border-radius:8px;padding:8px 12px;margin:0 0 12px;line-height:1.6}
+.s.c-mint .home{background:var(--paper)}
+.s .lab .no{border-width:1.5px;transform:none}
+.cn .nav button,.all button{border-width:1.5px}
+.mini td,.mini th{border-bottom-style:dashed}
+@media(max-width:600px){h1{font-size:40px}.page{padding:24px 16px 32px}.s h3{font-size:30px}}
+/* 머리 정리 */
+.pv{background:none;padding:0;font-size:13px;color:var(--soft);margin:0 0 16px}
+.series{font-size:14px;font-weight:700;color:var(--blue);margin:0 0 4px}
+h1{font-size:44px;line-height:1.12}
+.date{font-size:14px;margin:0 0 18px}
+.chips{flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:0 0 12px;padding:0 0 2px;border-bottom:1px solid var(--rule);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;border-radius:0;background:none;color:var(--soft);font-size:15px;min-height:44px;padding:8px 10px;border-bottom:3px solid transparent}
+.chips button.on{background:none;color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+@media(max-width:600px){h1{font-size:34px}}
+.lens li a{margin-left:auto;font-size:13px;color:var(--blue);text-decoration:none;white-space:nowrap;padding:6px 0}
+.lens li a:focus-visible{outline:2px solid var(--blue)}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px 6px 10px;margin:0 0 14px;background:var(--paper)}
+.back:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="desk"><div class="page">
+<a class="back" href="notes.html" aria-label="목차로 돌아가기" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← 목차</a>
+<p class="series">AI 시대 경제흐름</p>
+<h1>오늘부터 빚·자동납부, 은행 한 곳에서</h1>
+<p class="date">2026년 12월 21일 월요일</p>
+
+<nav class="chips" id="chips" aria-label="카드 바로 가기"></nav>
+
+<div class="cn" id="cn">
+<div class="rail" id="rail" tabindex="0" aria-label="12월 21일 AI 시대 경제흐름 카드뉴스">
+
+<section class="s c-note cover" data-sec="표지"><span class="pg">1/24</span>
+<p class="lab">AI 시대 경제흐름 · 12/21(월)</p>
+<h3>오늘부터 은행 한 곳에서: 빚 증명서 5,000원, 돌아가신 가족 자동납부도 한 번에</h3>
+<p class="lead">월요일 특집 <span class="hl">주간 경제 흐름</span>(시총 Top10 표)도 들어 있어.</p>
+<p class="ft">옆으로 넘겨 봐 → · 투자 권유 아님</p>
+</section>
+
+<section class="s" data-sec="요약"><span class="pg">2/24</span>
+<p class="lab"><span class="no">1</span>한눈에 보기</p>
+<h3>오늘 꼭 알 3가지</h3>
+<ol>
+<li><b>오늘부터</b> 통합 부채증명서(5,000원)와 <span class="pk">고인 계좌 자동납부 일괄 조회</span>.</li>
+<li><b>지난주</b> AI 반도체가 돌아와 나스닥 +5.51%. 코스피 +1.70%, 외국인은 약 5조4천억 매도.</li>
+<li><b>이번 주</b> 23일(미국) PCE 물가·GDP, 25일 성탄 휴장.</li>
+</ol>
+</section>
+
+<section class="s" data-sec="지표"><span class="pg">3/24</span>
+<p class="lab"><span class="no">1</span>📊 지표 ① 시장</p>
+<h3>아직 금요일 마감 그대로</h3>
+<div class="kv">
+<div><span class="k">원·달러 환율 · 12/18 15:30</span><b>1,338.1원 <i class="dn">-6.7원</i></b><small>외국인 증시 매도 완화(뉴스1)</small></div>
+<div><span class="k">S&amp;P500 · 12/18(현지)</span><b>7,301.33 <i class="up">+1.46%</i></b><small>나스닥 24,888.20(+1.92%) · 소비심리 개선</small></div>
+<div><span class="k">코스피 · 12/18 마감</span><b>5,150.48 <i class="dn">-0.06%</i></b><small>외국인 11거래일 연속 매도</small></div>
+</div>
+<p class="home">우리 집은? 오늘 아침 환율이 첫 신호. 큰 환전은 계속 나눠서</p>
+</section>
+
+<section class="s" data-sec="지표"><span class="pg">4/24</span>
+<p class="lab"><span class="no">1</span>📊 지표 ②</p>
+<h3>금리 · 유가 · 금</h3>
+<div class="kv">
+<div><span class="k">미국 10년 국채금리 · 12/18</span><b>4.983% <i>거의 그대로</i></b><small>한 주 동안은 약 +0.10%p</small></div>
+<div><span class="k">국제유가 WTI · 12/18</span><b>81.25달러 <i class="dn">-0.32%</i></b><small>브렌트 90.02달러 · 주말 사이 중동 긴장</small></div>
+<div><span class="k">금값 · 12/18 · 한국금거래소</span><b>1돈 살 때 702,000원</b><small>팔 때 606,000원 · 국제 온스당 3,651.11달러(-1.16%)</small></div>
+</div>
+<p class="home">우리 집은? 돌반지 살 때와 팔 때 차이 9만 6천 원. 오늘 새 값은 아직 확인 못 함</p>
+<p class="sm">🌍 시총: 애플·알파벳·엔비디아·MS 순, 앤트로픽 7위, 삼성전자 17위 → 18·19번 카드 표 <span class="legend">(12/18 마감 반영)</span></p>
+</section>
+
+<section class="s" data-sec="세계"><span class="pg">5/24</span>
+<p class="lab"><span class="no">2</span>나라별 경제 뉴스 ①</p>
+<h3>미국 · 유럽</h3>
+<p><b>미국</b> 23일(현지) <span class="hl">11월 PCE 물가</span>와 3분기 GDP 확정치(잠정 4.3%). 24일엔 일찍 닫고 25일 휴장.</p>
+<p class="home">우리 집은? 물가가 높게 나오면 1월 인상 쪽으로 더 기울어. 대출금리가 내려오기 어려운 흐름</p>
+<p><b>유럽</b> 새 소식 없음.</p>
+</section>
+
+<section class="s" data-sec="세계"><span class="pg">6/24</span>
+<p class="lab"><span class="no">2</span>나라별 경제 뉴스 ②</p>
+<h3>전쟁 중인 나라 · 중국 · 일본</h3>
+<p><b>전쟁 중인 나라</b> 이란 혁명수비대가 "유조선 4척 폭발"을 주장하며 호르무즈 <span class="pk">해상 통제</span> 수위를 높였어(12/20).</p>
+<p class="home">우리 집은? 오늘 유가가 다시 오를 수 있어. 1~2주 뒤 주유소 값에 반영</p>
+<p><b>중국</b> 오늘 대출금리(LPR) 발표, 유지 전망. <b>일본</b> 새 소식 없음.</p>
+</section>
+
+<section class="s" data-sec="세계"><span class="pg">7/24</span>
+<p class="lab"><span class="no">3</span>나라별 주요 이슈</p>
+<h3>휴전 날짜는 아직 엇갈려</h3>
+<p><b>러시아·우크라이나</b> 우크라이나는 24~26일, 크렘린은 31일부터라고 말해. 주말 새 합의 소식 없음.</p>
+<p><b>중동</b> 이란이 호르무즈 해상 통제를 강화(12/20).</p>
+<p class="sm">그 밖의 나라는 새 소식 없음.</p>
+</section>
+
+<section class="s c-note" data-sec="AI 렌즈"><span class="pg">8/24</span>
+<p class="lab"><span class="no">4</span>AI 시대 렌즈</p>
+<h3>같은 AI 뉴스, 5가지 눈으로</h3>
+<p class="sm"><b>고르는 기준</b>: 최근 일주일 안에 나온 기사 중 날짜·출처가 확인되고, 우리 생활(돈·일·아이·가게)과 이어지는 것만. 없으면 억지로 안 채워.</p>
+<ul class="lens">
+<li class="on"><b>경제</b> 돈은 어디로 가나? <a href="#" data-to="9">9번 카드 →</a></li>
+<li class="on"><b>기술</b> AI는 어디까지 왔나? <a href="#" data-to="10">10번 카드 →</a></li>
+<li><b>노동</b> 어떤 일이 바뀌나? <i>오늘은 새 소식 없음</i></li>
+<li><b>교육</b> 아이는 뭘 배워야 하나? <i>오늘은 새 소식 없음</i></li>
+<li><b>사업</b> 어떤 시장이 생기나? <i>오늘은 새 소식 없음</i></li>
+</ul>
+<p class="sm">a16z Frontier 새 글은 확인 못 함</p>
+</section>
+
+<section class="s" data-sec="AI 렌즈"><span class="pg">9/24</span>
+<p class="lab"><span class="no">4</span>렌즈 · 경제 · 돈은 어디로?</p>
+<h3>앤트로픽 편입, 127억 달러 들어온다?</h3>
+<p>오늘 앤트로픽이 나스닥100에 들어가. JP모건은 지수를 따라 사는 돈(<span class="hl">패시브 자금</span>)이 약 127억 달러 들어올 것으로 봐.</p>
+<p>지난주 앤트로픽 시총은 10위 밖에서 7위로.</p>
+<p class="home">우리 집은? 나스닥100 상품이 있다면 AI 회사 비중이 조금 더 커져</p>
+<p class="ft"><a href="https://supple.kr/news/cmxwe37uysbt2sz9u9cgep4ua">서플(12/21)</a></p>
+</section>
+
+<section class="s c-mint" data-sec="AI 렌즈"><span class="pg">10/24</span>
+<p class="lab"><span class="no">4</span>렌즈 · 기술 · AI는 어디까지?</p>
+<h3>'내 AI 칩' 만들려는 회사들</h3>
+<p>로이터: 스페이스X가 브로드컴과 AI 칩을 설계하고 TSMC가 만든다(빨라야 2028년 중반).</p>
+<p>머스크는 "사실이 아니다"라고 답했어. <span class="hl">확정은 아님</span>.</p>
+<p class="home">우리 집은? 엔비디아 칩만 사던 회사들이 직접 만들려는 흐름. 지켜보기</p>
+<p class="ft"><a href="https://www.market-ink.co.kr/news/articleView.html?idxno=17152">마켓잉크(12/18)</a></p>
+</section>
+
+<section class="s" data-sec="국내"><span class="pg">11/24</span>
+<p class="lab"><span class="no">5</span>국내 경제</p>
+<p class="q">오늘부터 뭐가 달라져?</p>
+<ul>
+<li><b>통합 부채증명서</b> 09시부터, 5,000원. 마이데이터 종합포털·서민금융통합지원센터 56곳.</li>
+<li><b>고인 계좌 자동납부 조회</b> 금융사 한 곳에서 4,789곳 한 번에(→ 12번 카드).</li>
+<li><b>오늘 발표</b> 12월 1~20일 수출입.</li>
+</ul>
+</section>
+
+<section class="s c-pink" data-sec="국내"><span class="pg">12/24</span>
+<p class="lab"><span class="no">5</span>엄마 메모 · 가족 정리</p>
+<h3>통신비·구독료, 몇 달씩 새지 않게</h3>
+<p>상속인 <b>1명</b>이 은행 등 영업점 한 곳에 가면, 돌아가신 분 계좌의 통신비·보험료·공과금·구독료 자동납부를 <span class="hl">한 번에</span> 볼 수 있어.</p>
+<p>사망신고 전이나 다른 상속인 동의가 없어도 돼. 카드 자동납부는 아직 빠져 있어.</p>
+<p class="ft"><a href="https://www.news1.kr/finance/financial-policy/6392627">뉴스1(12/20)</a></p>
+</section>
+
+<section class="s" data-sec="집값"><span class="pg">13/24</span>
+<p class="lab"><span class="no">6</span>집값 (전국, 12/14 기준)</p>
+<h3>서울 3주 연속 하락</h3>
+<table class="mini">
+<tr><th>지역</th><th style="text-align:right">매매</th><th style="text-align:right">전세</th></tr>
+<tr><td>전국</td><td class="n">0.00%</td><td class="n">+0.05%</td></tr>
+<tr><td>서울</td><td class="n">-0.10%</td><td class="n">+0.06%</td></tr>
+<tr><td>수도권</td><td class="n">+0.01%</td><td class="n">+0.09%</td></tr>
+<tr><td>경기</td><td class="n">+0.07%</td><td class="n">+0.12%</td></tr>
+<tr><td>지방</td><td class="n">-0.02%</td><td class="n">+0.02%</td></tr>
+</table>
+<p class="sm">새 발표는 12/24(목).</p>
+<p class="ft">한국부동산원(12/17 발표) · 포인트데일리</p>
+</section>
+
+<section class="s" data-sec="코인"><span class="pg">14/24</span>
+<p class="lab"><span class="no">7</span>코인 트렌드</p>
+<div class="kv two">
+<div><span class="k">비트코인</span><b>46,856.89달러 <i class="dn">-0.09%</i></b></div>
+<div><span class="k">이더리움</span><b>1,554.66달러 <i class="up">+0.76%</i></b></div>
+</div>
+<p>주말 내내 큰 움직임 없음. 파생 거래량이 18.79% 줄어 기사는 '관망'으로 봐.</p>
+<p><span class="hl">생활비·비상금과는 꼭 분리</span>.</p>
+<p class="ft">12/21 새벽 4:59, 토큰포스트 · 투자 권유 아님</p>
+</section>
+
+<section class="s c-pink" data-sec="교육"><span class="pg">15/24</span>
+<p class="lab"><span class="no">8</span>교육 · 영유아</p>
+<h3>오늘은 새 소식 없음</h3>
+<p>최근 소식: 2027년 1월 1일 이후 태어난 아이부터 <span class="hl">아동기본수당 월 20만 원</span>(12/20 노트).</p>
+</section>
+
+<section class="s" data-sec="교육"><span class="pg">16/24</span>
+<p class="lab"><span class="no">8</span>교육 · 초중고</p>
+<h3>오늘은 새 소식 없음</h3>
+<p>잊지 말 날짜: 정시 원서접수 <span class="hl">1월 4일(월)~7일(목)</span>.</p>
+</section>
+
+<section class="s" data-sec="일정"><span class="pg">17/24</span>
+<p class="lab"><span class="no">9</span>다가오는 일정</p>
+<ul class="cal">
+<li><b>12/21(월)</b> 부채증명서·고인 자동납부 조회 시작 · 1~20일 수출 · 중국 LPR · 앤트로픽 나스닥100 편입</li>
+<li><b>12/22(화)</b> 11월 생산자물가</li>
+<li><b>12/23(수)</b> 한은 금융안정보고서 · 미국 PCE 물가·GDP(현지)</li>
+<li><b>12/24(목)</b> 소비자심리 · 주간 집값</li>
+<li><b>12/25(금)</b> 성탄절 · 한·미·유럽 증시 휴장</li>
+</ul>
+</section>
+
+<section class="s" data-sec="주간"><span class="pg">18/24</span>
+<p class="lab"><span class="no">10</span>주간 흐름 ① 시총 1~5위</p>
+<table class="mini focus">
+<tr><th>순위</th><th>회사</th><th>지금 집중하는 곳</th></tr>
+<tr><td>1→1</td><td>애플<span class="biz">아이폰·기기</span></td><td>마이크론과 85억 달러 메모리 계약<small>12/18</small></td></tr>
+<tr><td>3→2</td><td>알파벳<span class="biz">검색·유튜브·AI</span></td><td>아이 계정 AI 챗봇, 10억 달러 합의<small>12/16</small></td></tr>
+<tr><td>4→3</td><td>엔비디아<span class="biz">AI 반도체</span></td><td>수출 규제 걱정 덜어 하루 +11.75%<small>12/17</small></td></tr>
+<tr><td>2→4</td><td>MS<span class="biz">소프트웨어·클라우드</span></td><td>확인 못 함</td></tr>
+<tr><td>5→5</td><td>아마존<span class="biz">쇼핑·클라우드</span></td><td>확인 못 함</td></tr>
+</table>
+<p class="sm">한 주 시총: 엔비디아 약 +11%, 알파벳 약 +5%, 애플 약 0%</p>
+</section>
+
+<section class="s" data-sec="주간"><span class="pg">19/24</span>
+<p class="lab"><span class="no">10</span>주간 흐름 ② 시총 6~10위</p>
+<table class="mini focus">
+<tr><th>순위</th><th>회사</th><th>지금 집중하는 곳</th></tr>
+<tr><td>6→6</td><td>스페이스X<span class="biz">로켓·위성</span></td><td>자체 AI 칩 보도(머스크 부인)<small>12/17</small></td></tr>
+<tr><td>밖→7</td><td>앤트로픽<span class="biz">AI(클로드)</span></td><td>나스닥100 편입·칩 자금 보도<small>12/21</small></td></tr>
+<tr><td>10→8</td><td>브로드컴<span class="biz">맞춤형 AI 칩</span></td><td>스페이스X 칩 협력 보도<small>12/16</small></td></tr>
+<tr><td>9→9</td><td>TSMC<span class="biz">칩 위탁생산</span></td><td>스페이스X 칩 생산 보도<small>12/17</small></td></tr>
+<tr><td>7→10</td><td>메타<span class="biz">SNS·AI</span></td><td>확인 못 함</td></tr>
+</table>
+<p class="sm">아람코 8→11위 · 삼성전자 16→17위(약 8,644억 달러)</p>
+</section>
+
+<section class="s" data-sec="주간"><span class="pg">20/24</span>
+<p class="lab"><span class="no">10</span>주간 흐름 ③ 돈의 길</p>
+<p><b>왜 바뀌었나?</b> 애플·마이크론 계약과 마이크론 실적에 반도체지수 한 주 <span class="hl">+11.2%</span>.</p>
+<p><b>한국 상위 5</b> 삼성전자 +1.25% · SK하이닉스 +5.15% · LG엔솔 +6.82% · 삼성전자우·SK스퀘어 확인 못 함</p>
+<p><b>몰린 곳</b> 미국 기술 +6.76% · 한국 의료정밀 +11.7%, 기계 +4.4%</p>
+<p><b>빠진 곳</b> 미국 소재 -1.18% · 한국 섬유의복 -4.6%, 음식료 -3.8%</p>
+</section>
+
+<section class="s" data-sec="주간"><span class="pg">21/24</span>
+<p class="lab"><span class="no">10</span>주간 흐름 ④ 한 주 지표</p>
+<table class="mini">
+<tr><th>지표</th><th style="text-align:right">12/18</th><th style="text-align:right">한 주</th></tr>
+<tr><td>원·달러</td><td class="n">1,338.1원</td><td class="n">약 +13원</td></tr>
+<tr><td>코스피</td><td class="n">5,150.48</td><td class="n">+1.70%</td></tr>
+<tr><td>S&amp;P500</td><td class="n">7,301.33</td><td class="n">+3.33%</td></tr>
+<tr><td>미 10년물</td><td class="n">4.98%</td><td class="n">약 +0.10%p</td></tr>
+</table>
+<p><b>외국인</b> 약 5조4천억 원 순매도 · 기관 2조1,892억 · 개인 4,186억 순매수.</p>
+</section>
+
+<section class="s c-pink" data-sec="주간"><span class="pg">22/24</span>
+<p class="lab"><span class="no">10</span>주간 흐름 ⑤ 한 줄 정리</p>
+<h3>금리는 올랐어도 AI 반도체가 돌아온 한 주</h3>
+<p>미국 주식은 3%대 반등. 한국도 올랐지만 외국인은 계속 팔고 환율은 조금 올랐어.</p>
+<p class="tip">아이에게: "AI 칩 만드는 회사에 큰 주문이 들어오자, 지난주엔 꺼리던 사람들이 다시 그 회사 주식을 샀어." ✦</p>
+</section>
+
+<section class="s c-note" data-sec="용어"><span class="pg">23/24</span>
+<p class="lab"><span class="no">11</span>오늘의 용어</p>
+<h3>패시브 자금</h3>
+<p>회사를 하나하나 고르지 않고, 나스닥100·코스피200 같은 지수에 든 회사를 <span class="hl">그 비율 그대로</span> 사는 돈. 인덱스 펀드·ETF가 대표적.</p>
+<p class="tip">비유: 반찬을 하나씩 고르는 대신 '모둠 도시락'을 사는 것. 구성에 새 반찬이 들어가면 도시락 사는 사람 모두가 그 반찬도 사게 돼 ✦</p>
+</section>
+
+<section class="s end" data-sec="출처"><span class="pg">24/24</span>
+<p class="lab">출처 · 다음 노트</p>
+<h3>— 꾸준히, 흐름 읽기 ✦</h3>
+<p class="src"><a href="https://www.news1.kr/finance/financial-policy/6392627">뉴스1(고인 자동납부, 12/20)</a> · <a href="https://biz.heraldcorp.com/article/10974296">헤럴드경제(부채증명서, 12/18)</a> · <a href="https://supple.kr/news/cmxwe37uysbt2sz9u9cgep4ua">서플(주간 일정, 12/21)</a> · <a href="https://www.dt.co.kr/article/12101444">디지털타임스(12/20)</a> · <a href="https://www.thebigdata.co.kr/view.php?ud=202612181710307472d0a8833aad_23">더빅데이터(주간 증시, 12/18)</a> · <a href="https://daily.hankooki.com/news/articleView.html?idxno=1437111">데일리한국(외국인, 12/19)</a> · <a href="https://premarketdaily.com/2026/12/19/week-in-review-technology-leads-while-materials-sink-on-hawkish-fed/">premarketdaily(미국 업종, 12/19)</a> · <a href="https://wallstfeed.com/week-in-review-correction-to-weekly-gain-chip-stocks-rebound-central-banks-raise-rates/">Wall Street Feed(12/19)</a> · <a href="https://www.market-ink.co.kr/news/articleView.html?idxno=17152">마켓잉크(12/18)</a> · <a href="https://www.g-enews.com/article/World/2026/12/2026121709001318889a1f309431_1">글로벌이코노믹(TSMC, 12/17)</a> · <a href="https://www.ajunews.com/view/20261218072028815">아주경제(애플·마이크론, 12/18)</a> · <a href="https://ibabynews.com/news/articleView.html?idxno=158431">베이비뉴스(구글 FTC, 12/17)</a> · <a href="https://www.news1.kr/finance/market-exr/6391832">뉴스1(환율, 12/18)</a> · <a href="https://www.blockmedia.co.kr/archives/1181382">블록미디어(뉴욕증시, 12/19)</a> · <a href="https://www.blockmedia.co.kr/archives/1181387">블록미디어(금리·금, 12/19)</a> · <a href="https://www.etoday.co.kr/news/view/2662907">이투데이(유가, 12/19)</a> · <a href="https://gukjenews.com/news/articleView.html?idxno=3785754">국제뉴스(금값, 12/18)</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3787318">국제뉴스(이란, 12/20)</a> · <a href="https://www.tokenpost.kr/news/briefing/457842">토큰포스트(코인, 12/21)</a> · <a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=330485">포인트데일리(집값, 12/17)</a> · <a href="https://companiesmarketcap.com/">companiesmarketcap(시총)</a> · 투자 권유 아님</p>
+<p class="ft"><a href="notes.html">☰ AI 시대 경제흐름 목차</a> · ← 지난 노트: <a href="1220.html">아동기본수당 월 20만 원, 누가 받나?</a></p>
+</section>
+
+</div>
+<div class="nav"><button id="pv" aria-label="이전 카드">‹</button><span class="cnt" id="cnt" aria-live="polite">1 / 24</span><button id="nx" aria-label="다음 카드">›</button></div>
+<p class="all"><button id="all" aria-pressed="false">카드 전체 펼쳐 보기</button></p>
+</div>
+
+</div></div>
+
+<script>
+{const r=document.getElementById('rail'),ss=[...r.children],ch=document.getElementById('chips'),cnt=document.getElementById('cnt'),cn=document.getElementById('cn'),allB=document.getElementById('all');
+const secs=[...new Set(ss.map(s=>s.dataset.sec))].filter(n=>!['표지','출처'].includes(n));
+ch.innerHTML=secs.map(n=>'<button data-s="'+n+'">'+n+'</button>').join('');
+const cbs=[...ch.children];let cur=0;
+const set=i=>{cur=i;cnt.textContent=(i+1)+' / '+ss.length;const sec=ss[i].dataset.sec;cbs.forEach(b=>b.classList.toggle('on',b.dataset.s===sec))};
+const go=i=>{i=Math.max(0,Math.min(ss.length-1,i));if(cn.classList.contains('grid')){ss[i].scrollIntoView({block:'start'});return}r.scrollTo({left:ss[i].offsetLeft-r.offsetLeft-(r.clientWidth-ss[i].offsetWidth)/2})};
+cbs.forEach(b=>b.onclick=()=>go(ss.findIndex(s=>s.dataset.sec===b.dataset.s)));
+document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+const near=()=>{const c=r.scrollLeft+r.clientWidth/2;let b=0,d=1e9;ss.forEach((s,k)=>{const m=s.offsetLeft-r.offsetLeft+s.offsetWidth/2,x=Math.abs(m-c);if(x<d){d=x;b=k}});return b};
+r.addEventListener('scroll',()=>set(near()),{passive:true});
+allB.onclick=()=>{const on=cn.classList.toggle('grid');allB.setAttribute('aria-pressed',on);allB.textContent=on?'카드뉴스로 넘겨 보기':'카드 전체 펼쳐 보기';if(!on)go(cur)};
+document.querySelectorAll('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.to-1)});
+set(0);}
+</script>
+<script src="/ont-track.js" defer></script>
+</body>
+</html>
